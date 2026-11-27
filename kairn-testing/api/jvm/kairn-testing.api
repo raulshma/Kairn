@@ -1,0 +1,111 @@
+public final class com/raulshma/kairn/testing/FakeArtifactDownloader : com/raulshma/kairn/core/ArtifactDownloader {
+	public fun <init> ()V
+	public fun download (Lcom/raulshma/kairn/core/DownloadRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getCalls ()I
+	public final fun getFailure ()Ljava/lang/Throwable;
+	public final fun getGate ()Lkotlinx/coroutines/CompletableDeferred;
+	public final fun getStored ()Lcom/raulshma/kairn/core/StoredArtifact;
+	public final fun setCalls (I)V
+	public final fun setFailure (Ljava/lang/Throwable;)V
+	public final fun setGate (Lkotlinx/coroutines/CompletableDeferred;)V
+	public final fun setStored (Lcom/raulshma/kairn/core/StoredArtifact;)V
+}
+
+public final class com/raulshma/kairn/testing/FakeArtifactStore : com/raulshma/kairn/core/ArtifactStore {
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/core/StoredArtifact;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/StoredArtifact;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun availableBytes (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun begin (Lcom/raulshma/kairn/core/ReleaseAsset;JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun cleanup (Lcom/raulshma/kairn/core/AppVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete (Lcom/raulshma/kairn/core/StoredArtifact;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getAvailable ()J
+	public final fun getCleanedVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getDeleted ()Ljava/util/List;
+	public final fun getPendingArtifact ()Lcom/raulshma/kairn/core/StoredArtifact;
+	public final fun getRevalidated ()Lcom/raulshma/kairn/core/StoredArtifact;
+	public final fun getRevalidationFailure ()Ljava/lang/Throwable;
+	public fun pending (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun revalidate (Lcom/raulshma/kairn/core/StoredArtifact;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setAvailable (J)V
+	public final fun setCleanedVersion (Lcom/raulshma/kairn/core/AppVersion;)V
+	public final fun setPendingArtifact (Lcom/raulshma/kairn/core/StoredArtifact;)V
+	public final fun setRevalidated (Lcom/raulshma/kairn/core/StoredArtifact;)V
+	public final fun setRevalidationFailure (Ljava/lang/Throwable;)V
+}
+
+public final class com/raulshma/kairn/testing/FakeClock : com/raulshma/kairn/core/Clock {
+	public fun <init> ()V
+	public fun <init> (Lkotlin/time/Instant;)V
+	public synthetic fun <init> (Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getNow ()Lkotlin/time/Instant;
+	public fun now ()Lkotlin/time/Instant;
+	public final fun setNow (Lkotlin/time/Instant;)V
+}
+
+public final class com/raulshma/kairn/testing/FakeHttpTransport : com/raulshma/kairn/core/HttpTransport {
+	public static final field Companion Lcom/raulshma/kairn/testing/FakeHttpTransport$Companion;
+	public fun <init> ()V
+	public fun execute (Lcom/raulshma/kairn/core/HttpRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getRequests ()Ljava/util/List;
+	public final fun getResponse ()Lkotlin/jvm/functions/Function1;
+	public final fun setResponse (Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/raulshma/kairn/testing/FakeHttpTransport$Companion {
+	public final fun body (Ljava/lang/String;)Lcom/raulshma/kairn/core/HttpBody;
+}
+
+public final class com/raulshma/kairn/testing/FakePlatform : com/raulshma/kairn/core/UpdatePlatform {
+	public fun <init> ()V
+	public fun audit (Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun canInstall ()Z
+	public final fun getAuditFailure ()Ljava/lang/Throwable;
+	public final fun getAudited ()Lcom/raulshma/kairn/core/VerifiedArtifact;
+	public final fun getInstallAllowed ()Z
+	public final fun getInstallResult ()Lcom/raulshma/kairn/core/InstallResult;
+	public final fun getInstalls ()I
+	public final fun getPermissionRequests ()I
+	public fun install (Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun requestInstallPermission (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun setAuditFailure (Ljava/lang/Throwable;)V
+	public final fun setAudited (Lcom/raulshma/kairn/core/VerifiedArtifact;)V
+	public final fun setInstallAllowed (Z)V
+	public final fun setInstallResult (Lcom/raulshma/kairn/core/InstallResult;)V
+	public final fun setInstalls (I)V
+	public final fun setPermissionRequests (I)V
+}
+
+public final class com/raulshma/kairn/testing/FakeReleaseSource : com/raulshma/kairn/core/ReleaseSource {
+	public fun <init> ()V
+	public fun <init> (Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun fetch (Lcom/raulshma/kairn/core/ReleaseChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getCalls ()I
+	public final fun getFailure ()Ljava/lang/Throwable;
+	public final fun getGate ()Lkotlinx/coroutines/CompletableDeferred;
+	public final fun getReleases ()Ljava/util/List;
+	public final fun setCalls (I)V
+	public final fun setFailure (Ljava/lang/Throwable;)V
+	public final fun setGate (Lkotlinx/coroutines/CompletableDeferred;)V
+	public final fun setReleases (Ljava/util/List;)V
+}
+
+public final class com/raulshma/kairn/testing/FakeStorage : com/raulshma/kairn/core/UpdateStorage {
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/core/StorageSnapshot;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/StorageSnapshot;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getSnapshot ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun write (Lcom/raulshma/kairn/core/StorageSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/testing/FakesKt {
+	public static final fun failureMessage (Lcom/raulshma/kairn/core/UpdateFailure;)Ljava/lang/String;
+	public static final fun testRelease (Ljava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/core/ReleaseInfo;
+	public static synthetic fun testRelease$default (Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/ReleaseInfo;
+	public static final fun testStoredArtifact (Lcom/raulshma/kairn/core/ReleaseInfo;)Lcom/raulshma/kairn/core/StoredArtifact;
+	public static synthetic fun testStoredArtifact$default (Lcom/raulshma/kairn/core/ReleaseInfo;ILjava/lang/Object;)Lcom/raulshma/kairn/core/StoredArtifact;
+}
+

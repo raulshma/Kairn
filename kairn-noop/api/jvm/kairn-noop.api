@@ -1,0 +1,17 @@
+public final class com/raulshma/kairn/noop/NoopUpdateEngine {
+	public static final field INSTANCE Lcom/raulshma/kairn/noop/NoopUpdateEngine;
+	public final fun create (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/UpdateStorage;Lcom/raulshma/kairn/core/DisabledReason;)Lcom/raulshma/kairn/core/UpdateController;
+	public static synthetic fun create$default (Lcom/raulshma/kairn/noop/NoopUpdateEngine;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/UpdateStorage;Lcom/raulshma/kairn/core/DisabledReason;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateController;
+}
+
+public final class com/raulshma/kairn/noop/NoopUpdatePlatform : com/raulshma/kairn/core/UpdatePlatform {
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/core/DisabledReason;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/DisabledReason;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun audit (Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun canInstall ()Z
+	public final fun getDisabledReason ()Lcom/raulshma/kairn/core/DisabledReason;
+	public fun install (Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun requestInstallPermission (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

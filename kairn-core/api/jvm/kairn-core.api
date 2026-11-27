@@ -1,0 +1,1167 @@
+public final class com/raulshma/kairn/core/AppVersion : java/lang/Comparable {
+	public static final field Companion Lcom/raulshma/kairn/core/AppVersion$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/Long;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun compareTo (Lcom/raulshma/kairn/core/AppVersion;)I
+	public synthetic fun compareTo (Ljava/lang/Object;)I
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/Long;
+	public final fun copy (Ljava/lang/String;Ljava/lang/Long;)Lcom/raulshma/kairn/core/AppVersion;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Lcom/raulshma/kairn/core/AppVersion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/Long;
+	public final fun getNormalized ()Ljava/lang/String;
+	public final fun getRaw ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/core/AppVersion$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/AppVersion$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/core/AppVersion;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/core/AppVersion;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/AppVersion$Companion {
+	public final fun parse (Ljava/lang/String;Ljava/lang/Long;)Lcom/raulshma/kairn/core/AppVersion;
+	public static synthetic fun parse$default (Lcom/raulshma/kairn/core/AppVersion$Companion;Ljava/lang/String;Ljava/lang/Long;ILjava/lang/Object;)Lcom/raulshma/kairn/core/AppVersion;
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/raulshma/kairn/core/ArtifactDownloader {
+	public abstract fun download (Lcom/raulshma/kairn/core/DownloadRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/core/ArtifactRef {
+	public static final field Companion Lcom/raulshma/kairn/core/ArtifactRef$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;)Lcom/raulshma/kairn/core/ArtifactRef;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/ArtifactRef;Ljava/lang/String;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/ArtifactRef;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssetId ()Ljava/lang/String;
+	public final fun getFileName ()Ljava/lang/String;
+	public final fun getVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/core/ArtifactRef$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/ArtifactRef$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/core/ArtifactRef;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/core/ArtifactRef;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/ArtifactRef$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/raulshma/kairn/core/ArtifactSession {
+	public abstract fun abort (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun append ([BIILkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun commit (JLjava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun getOffset ()J
+	public abstract fun getResumeEtag ()Ljava/lang/String;
+}
+
+public abstract interface class com/raulshma/kairn/core/ArtifactStore {
+	public abstract fun availableBytes (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun begin (Lcom/raulshma/kairn/core/ReleaseAsset;JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun cleanup (Lcom/raulshma/kairn/core/AppVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun delete (Lcom/raulshma/kairn/core/StoredArtifact;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun pending (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun revalidate (Lcom/raulshma/kairn/core/StoredArtifact;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/core/ArtifactVerifier {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/ArtifactVerifier;
+	public final fun constantTimeEquals ([B[B)Z
+	public final fun decodeDigest (Ljava/lang/String;)[B
+	public final fun verify (Lcom/raulshma/kairn/core/StoredArtifact;Lcom/raulshma/kairn/core/ReleaseAsset;Lkotlin/jvm/functions/Function1;)V
+	public static synthetic fun verify$default (Lcom/raulshma/kairn/core/ArtifactVerifier;Lcom/raulshma/kairn/core/StoredArtifact;Lcom/raulshma/kairn/core/ReleaseAsset;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
+}
+
+public final class com/raulshma/kairn/core/AssetMatcher {
+	public synthetic fun <init> (Ljava/util/List;Ljava/util/Map;Ljava/util/List;ZLjava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun select (Ljava/util/List;Lcom/raulshma/kairn/core/UpdateEnvironment;)Lcom/raulshma/kairn/core/ReleaseAsset;
+}
+
+public final class com/raulshma/kairn/core/AssetMatcher$Builder {
+	public fun <init> ()V
+	public final fun abiPreference (Ljava/util/List;)Lcom/raulshma/kairn/core/AssetMatcher$Builder;
+	public final fun build ()Lcom/raulshma/kairn/core/AssetMatcher;
+	public final fun excludePatterns ([Ljava/lang/String;)Lcom/raulshma/kairn/core/AssetMatcher$Builder;
+	public final fun fallbackUniversal (Z)Lcom/raulshma/kairn/core/AssetMatcher$Builder;
+	public static synthetic fun fallbackUniversal$default (Lcom/raulshma/kairn/core/AssetMatcher$Builder;ZILjava/lang/Object;)Lcom/raulshma/kairn/core/AssetMatcher$Builder;
+	public final fun preferFormat (Lcom/raulshma/kairn/core/PackageFormat;)Lcom/raulshma/kairn/core/AssetMatcher$Builder;
+	public final fun requireTokenIf (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/raulshma/kairn/core/AssetMatcher$Builder;
+}
+
+public final class com/raulshma/kairn/core/AssetMatcherKt {
+	public static final fun assetMatcher (Lkotlin/jvm/functions/Function1;)Lcom/raulshma/kairn/core/AssetMatcher;
+}
+
+public final class com/raulshma/kairn/core/CheckTrigger : java/lang/Enum {
+	public static final field MANUAL Lcom/raulshma/kairn/core/CheckTrigger;
+	public static final field PERIODIC Lcom/raulshma/kairn/core/CheckTrigger;
+	public static final field RESUME Lcom/raulshma/kairn/core/CheckTrigger;
+	public static final field STARTUP Lcom/raulshma/kairn/core/CheckTrigger;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/CheckTrigger;
+	public static fun values ()[Lcom/raulshma/kairn/core/CheckTrigger;
+}
+
+public abstract interface class com/raulshma/kairn/core/Clock {
+	public abstract fun now ()Lkotlin/time/Instant;
+}
+
+public final class com/raulshma/kairn/core/DefaultUpdatePolicy : com/raulshma/kairn/core/UpdatePolicy {
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/core/AssetMatcher;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AssetMatcher;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun evaluate (Lcom/raulshma/kairn/core/PolicyInput;)Lcom/raulshma/kairn/core/PolicyDecision;
+}
+
+public final class com/raulshma/kairn/core/DisabledReason : java/lang/Enum {
+	public static final field DISABLED_BY_POLICY Lcom/raulshma/kairn/core/DisabledReason;
+	public static final field DISTRIBUTION_MANAGED Lcom/raulshma/kairn/core/DisabledReason;
+	public static final field EXTERNALLY_MANAGED Lcom/raulshma/kairn/core/DisabledReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/DisabledReason;
+	public static fun values ()[Lcom/raulshma/kairn/core/DisabledReason;
+}
+
+public final class com/raulshma/kairn/core/DownloadProgress {
+	public fun <init> (JJJLjava/lang/Long;Z)V
+	public synthetic fun <init> (JJJLjava/lang/Long;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun component3 ()J
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun component5 ()Z
+	public final fun copy (JJJLjava/lang/Long;Z)Lcom/raulshma/kairn/core/DownloadProgress;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/DownloadProgress;JJJLjava/lang/Long;ZILjava/lang/Object;)Lcom/raulshma/kairn/core/DownloadProgress;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBytesPerSecond ()J
+	public final fun getBytesRead ()J
+	public final fun getEtaSeconds ()Ljava/lang/Long;
+	public final fun getFraction ()F
+	public final fun getResumed ()Z
+	public final fun getTotalBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/DownloadRequest {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UrlValidator;Ljava/lang/String;J)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun component3 ()Lcom/raulshma/kairn/core/UrlValidator;
+	public final fun component4 ()Ljava/lang/String;
+	public final fun component5 ()J
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UrlValidator;Ljava/lang/String;J)Lcom/raulshma/kairn/core/DownloadRequest;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/DownloadRequest;Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UrlValidator;Ljava/lang/String;JILjava/lang/Object;)Lcom/raulshma/kairn/core/DownloadRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAsset ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun getMaxBytes ()J
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun getValidator ()Lcom/raulshma/kairn/core/UrlValidator;
+	public final fun getValidatorTag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/FormFactor : java/lang/Enum {
+	public static final field DESKTOP Lcom/raulshma/kairn/core/FormFactor;
+	public static final field FOLDABLE Lcom/raulshma/kairn/core/FormFactor;
+	public static final field PHONE Lcom/raulshma/kairn/core/FormFactor;
+	public static final field TABLET Lcom/raulshma/kairn/core/FormFactor;
+	public static final field TV Lcom/raulshma/kairn/core/FormFactor;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/FormFactor;
+	public static fun values ()[Lcom/raulshma/kairn/core/FormFactor;
+}
+
+public abstract interface class com/raulshma/kairn/core/HttpBody : java/lang/AutoCloseable {
+	public abstract fun close ()V
+	public abstract fun read ([BLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/core/HttpRequest {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)Lcom/raulshma/kairn/core/HttpRequest;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/HttpRequest;Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/raulshma/kairn/core/HttpRequest;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getMethod ()Ljava/lang/String;
+	public final fun getUrl ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/HttpResponse : java/lang/AutoCloseable {
+	public fun <init> (ILjava/util/Map;Lcom/raulshma/kairn/core/HttpBody;Ljava/lang/String;)V
+	public fun close ()V
+	public final fun getBody ()Lcom/raulshma/kairn/core/HttpBody;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getRequestUrl ()Ljava/lang/String;
+	public final fun getStatusCode ()I
+	public final fun header (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public abstract interface class com/raulshma/kairn/core/HttpTransport {
+	public abstract fun execute (Lcom/raulshma/kairn/core/HttpRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/core/HttpsHostValidator : com/raulshma/kairn/core/UrlValidator {
+	public fun <init> (Ljava/util/Set;)V
+	public fun isAllowed (Ljava/lang/String;)Z
+}
+
+public final class com/raulshma/kairn/core/InstallPermission : java/lang/Enum {
+	public static final field UNKNOWN_SOURCES Lcom/raulshma/kairn/core/InstallPermission;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/InstallPermission;
+	public static fun values ()[Lcom/raulshma/kairn/core/InstallPermission;
+}
+
+public abstract interface class com/raulshma/kairn/core/InstallResult {
+}
+
+public final class com/raulshma/kairn/core/InstallResult$Cancelled : com/raulshma/kairn/core/InstallResult {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/InstallResult$Cancelled;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/InstallResult$Failure : com/raulshma/kairn/core/InstallResult {
+	public fun <init> (Lcom/raulshma/kairn/core/UpdateFailure;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/UpdateFailure;
+	public final fun copy (Lcom/raulshma/kairn/core/UpdateFailure;)Lcom/raulshma/kairn/core/InstallResult$Failure;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/InstallResult$Failure;Lcom/raulshma/kairn/core/UpdateFailure;ILjava/lang/Object;)Lcom/raulshma/kairn/core/InstallResult$Failure;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/raulshma/kairn/core/UpdateFailure;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/InstallResult$Success : com/raulshma/kairn/core/InstallResult {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/InstallResult$Success;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/PackageFormat : java/lang/Enum {
+	public static final field APK Lcom/raulshma/kairn/core/PackageFormat;
+	public static final field APPIMAGE Lcom/raulshma/kairn/core/PackageFormat;
+	public static final field DEB Lcom/raulshma/kairn/core/PackageFormat;
+	public static final field DMG Lcom/raulshma/kairn/core/PackageFormat;
+	public static final field EXE Lcom/raulshma/kairn/core/PackageFormat;
+	public static final field MSI Lcom/raulshma/kairn/core/PackageFormat;
+	public static final field PKG Lcom/raulshma/kairn/core/PackageFormat;
+	public static final field RPM Lcom/raulshma/kairn/core/PackageFormat;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/PackageFormat;
+	public static fun values ()[Lcom/raulshma/kairn/core/PackageFormat;
+}
+
+public final class com/raulshma/kairn/core/PolicyConfig {
+	public fun <init> ()V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/ReleaseChannel;Ljava/lang/String;JJLcom/raulshma/kairn/core/VersionComparator;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/ReleaseChannel;Ljava/lang/String;JJLcom/raulshma/kairn/core/VersionComparator;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseChannel;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3-UwyO8pc ()J
+	public final fun component4-UwyO8pc ()J
+	public final fun component5 ()Lcom/raulshma/kairn/core/VersionComparator;
+	public final fun component6 ()Z
+	public final fun copy-A1NDRPo (Lcom/raulshma/kairn/core/ReleaseChannel;Ljava/lang/String;JJLcom/raulshma/kairn/core/VersionComparator;Z)Lcom/raulshma/kairn/core/PolicyConfig;
+	public static synthetic fun copy-A1NDRPo$default (Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/ReleaseChannel;Ljava/lang/String;JJLcom/raulshma/kairn/core/VersionComparator;ZILjava/lang/Object;)Lcom/raulshma/kairn/core/PolicyConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getChannel ()Lcom/raulshma/kairn/core/ReleaseChannel;
+	public final fun getChannelPattern ()Ljava/lang/String;
+	public final fun getMinCheckInterval-UwyO8pc ()J
+	public final fun getSnoozeDuration-UwyO8pc ()J
+	public final fun getUseVersionCode ()Z
+	public final fun getVersionComparator ()Lcom/raulshma/kairn/core/VersionComparator;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/raulshma/kairn/core/PolicyDecision {
+}
+
+public final class com/raulshma/kairn/core/PolicyDecision$Available : com/raulshma/kairn/core/PolicyDecision {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UpdateUrgency;Z)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun component3 ()Lcom/raulshma/kairn/core/UpdateUrgency;
+	public final fun component4 ()Z
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UpdateUrgency;Z)Lcom/raulshma/kairn/core/PolicyDecision$Available;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/PolicyDecision$Available;Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UpdateUrgency;ZILjava/lang/Object;)Lcom/raulshma/kairn/core/PolicyDecision$Available;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAsset ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun getCanSkip ()Z
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun getUrgency ()Lcom/raulshma/kairn/core/UpdateUrgency;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/PolicyDecision$Suppressed : com/raulshma/kairn/core/PolicyDecision {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/PolicyDecision$Suppressed;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/PolicyDecision$UpToDate : com/raulshma/kairn/core/PolicyDecision {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/PolicyDecision$UpToDate;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/PolicyInput {
+	public fun <init> (Lcom/raulshma/kairn/core/UpdateEnvironment;Ljava/util/List;Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/CheckTrigger;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/UpdateEnvironment;
+	public final fun component10 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcom/raulshma/kairn/core/PolicyConfig;
+	public final fun component4 ()Lcom/raulshma/kairn/core/CheckTrigger;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Lkotlin/time/Instant;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun component8 ()Ljava/util/Set;
+	public final fun component9 ()Ljava/lang/String;
+	public final fun copy (Lcom/raulshma/kairn/core/UpdateEnvironment;Ljava/util/List;Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/CheckTrigger;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/core/PolicyInput;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/PolicyInput;Lcom/raulshma/kairn/core/UpdateEnvironment;Ljava/util/List;Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/CheckTrigger;Ljava/lang/String;Lkotlin/time/Instant;Ljava/lang/String;Ljava/util/Set;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/PolicyInput;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getConfig ()Lcom/raulshma/kairn/core/PolicyConfig;
+	public final fun getEnvironment ()Lcom/raulshma/kairn/core/UpdateEnvironment;
+	public final fun getLastSuccessfulCheckAt ()Ljava/lang/String;
+	public final fun getNow ()Ljava/lang/String;
+	public final fun getNowInstant ()Lkotlin/time/Instant;
+	public final fun getReleases ()Ljava/util/List;
+	public final fun getSkippedVersions ()Ljava/util/Set;
+	public final fun getSnoozeUntil ()Ljava/lang/String;
+	public final fun getSnoozedVersion ()Ljava/lang/String;
+	public final fun getTrigger ()Lcom/raulshma/kairn/core/CheckTrigger;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/ReleaseAsset {
+	public static final field Companion Lcom/raulshma/kairn/core/ReleaseAsset$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/core/PackageFormat;Ljava/util/Set;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/core/PackageFormat;Ljava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Lcom/raulshma/kairn/core/PackageFormat;
+	public final fun component8 ()Ljava/util/Set;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/core/PackageFormat;Ljava/util/Set;)Lcom/raulshma/kairn/core/ReleaseAsset;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/ReleaseAsset;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/core/PackageFormat;Ljava/util/Set;ILjava/lang/Object;)Lcom/raulshma/kairn/core/ReleaseAsset;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getContentType ()Ljava/lang/String;
+	public final fun getDigest ()Ljava/lang/String;
+	public final fun getDownloadUrl ()Ljava/lang/String;
+	public final fun getFormat ()Lcom/raulshma/kairn/core/PackageFormat;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getLabels ()Ljava/util/Set;
+	public final fun getName ()Ljava/lang/String;
+	public final fun getSizeBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/core/ReleaseAsset$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/ReleaseAsset$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/core/ReleaseAsset;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/core/ReleaseAsset;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/ReleaseAsset$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/ReleaseChannel : java/lang/Enum {
+	public static final field ALPHA Lcom/raulshma/kairn/core/ReleaseChannel;
+	public static final field BETA Lcom/raulshma/kairn/core/ReleaseChannel;
+	public static final field STABLE Lcom/raulshma/kairn/core/ReleaseChannel;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/ReleaseChannel;
+	public static fun values ()[Lcom/raulshma/kairn/core/ReleaseChannel;
+}
+
+public final class com/raulshma/kairn/core/ReleaseInfo {
+	public static final field Companion Lcom/raulshma/kairn/core/ReleaseInfo$Companion;
+	public fun <init> (Ljava/lang/String;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Lkotlin/time/Instant;ZLcom/raulshma/kairn/core/ReleaseNotes;Ljava/util/List;ILcom/raulshma/kairn/core/AppVersion;ZLkotlin/time/Instant;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Lkotlin/time/Instant;ZLcom/raulshma/kairn/core/ReleaseNotes;Ljava/util/List;ILcom/raulshma/kairn/core/AppVersion;ZLkotlin/time/Instant;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component10 ()Z
+	public final fun component11 ()Lkotlin/time/Instant;
+	public final fun component12 ()Ljava/lang/String;
+	public final fun component2 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun component5 ()Z
+	public final fun component6 ()Lcom/raulshma/kairn/core/ReleaseNotes;
+	public final fun component7 ()Ljava/util/List;
+	public final fun component8 ()I
+	public final fun component9 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun copy (Ljava/lang/String;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Lkotlin/time/Instant;ZLcom/raulshma/kairn/core/ReleaseNotes;Ljava/util/List;ILcom/raulshma/kairn/core/AppVersion;ZLkotlin/time/Instant;Ljava/lang/String;)Lcom/raulshma/kairn/core/ReleaseInfo;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Lkotlin/time/Instant;ZLcom/raulshma/kairn/core/ReleaseNotes;Ljava/util/List;ILcom/raulshma/kairn/core/AppVersion;ZLkotlin/time/Instant;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/ReleaseInfo;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAssets ()Ljava/util/List;
+	public final fun getHtmlUrl ()Ljava/lang/String;
+	public final fun getId ()Ljava/lang/String;
+	public final fun getMandatory ()Z
+	public final fun getMandatoryDeadline ()Lkotlin/time/Instant;
+	public final fun getMinSupportedVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getNotes ()Lcom/raulshma/kairn/core/ReleaseNotes;
+	public final fun getPrerelease ()Z
+	public final fun getPublishedAt ()Lkotlin/time/Instant;
+	public final fun getRolloutPercentage ()I
+	public final fun getTagName ()Ljava/lang/String;
+	public final fun getVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/core/ReleaseInfo$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/ReleaseInfo$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/core/ReleaseInfo;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/core/ReleaseInfo;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/ReleaseInfo$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/ReleaseNotes {
+	public static final field Companion Lcom/raulshma/kairn/core/ReleaseNotes$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Map;
+	public final fun copy (Ljava/lang/String;Ljava/util/Map;)Lcom/raulshma/kairn/core/ReleaseNotes;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/ReleaseNotes;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)Lcom/raulshma/kairn/core/ReleaseNotes;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLocalized ()Ljava/util/Map;
+	public final fun getMarkdown ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/core/ReleaseNotes$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/ReleaseNotes$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/core/ReleaseNotes;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/core/ReleaseNotes;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/ReleaseNotes$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/raulshma/kairn/core/ReleaseSource {
+	public abstract fun fetch (Lcom/raulshma/kairn/core/ReleaseChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/core/SecurityConfig {
+	public fun <init> ()V
+	public fun <init> (JJDLjava/util/Set;)V
+	public synthetic fun <init> (JJDLjava/util/Set;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun component3 ()D
+	public final fun component4 ()Ljava/util/Set;
+	public final fun copy (JJDLjava/util/Set;)Lcom/raulshma/kairn/core/SecurityConfig;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/SecurityConfig;JJDLjava/util/Set;ILjava/lang/Object;)Lcom/raulshma/kairn/core/SecurityConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedDownloadHosts ()Ljava/util/Set;
+	public final fun getMaxArtifactBytes ()J
+	public final fun getMaxMetadataBytes ()J
+	public final fun getStorageMargin ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/StorageKeys {
+	public static final field GITHUB_CACHE Ljava/lang/String;
+	public static final field GITHUB_ETAG Ljava/lang/String;
+	public static final field GITHUB_LAST_MODIFIED Ljava/lang/String;
+	public static final field INSTALLATION_ID Ljava/lang/String;
+	public static final field INSTANCE Lcom/raulshma/kairn/core/StorageKeys;
+	public static final field LAST_SUCCESSFUL_CHECK Ljava/lang/String;
+	public static final field SKIPPED_VERSIONS Ljava/lang/String;
+	public static final field SNOOZED_VERSION Ljava/lang/String;
+	public static final field SNOOZE_UNTIL Ljava/lang/String;
+	public static final field WHATS_NEW_CACHE Ljava/lang/String;
+	public static final field WHATS_NEW_SEEN Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/StorageSnapshot {
+	public static final field Companion Lcom/raulshma/kairn/core/StorageSnapshot$Companion;
+	public fun <init> ()V
+	public fun <init> (Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/util/Map;
+	public final fun copy (Ljava/util/Map;)Lcom/raulshma/kairn/core/StorageSnapshot;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/StorageSnapshot;Ljava/util/Map;ILjava/lang/Object;)Lcom/raulshma/kairn/core/StorageSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun get (Ljava/lang/String;)Ljava/lang/String;
+	public final fun getValues ()Ljava/util/Map;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public final fun with (Ljava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/core/StorageSnapshot;
+}
+
+public final synthetic class com/raulshma/kairn/core/StorageSnapshot$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/StorageSnapshot$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/core/StorageSnapshot;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/core/StorageSnapshot;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/StorageSnapshot$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/StoredArtifact {
+	public static final field Companion Lcom/raulshma/kairn/core/StoredArtifact$Companion;
+	public fun <init> (Lcom/raulshma/kairn/core/ArtifactRef;Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/ArtifactRef;Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ArtifactRef;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()J
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun component7 ()Ljava/lang/String;
+	public final fun copy (Lcom/raulshma/kairn/core/ArtifactRef;Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/core/StoredArtifact;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/StoredArtifact;Lcom/raulshma/kairn/core/ArtifactRef;Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;JLjava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/StoredArtifact;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDigest ()Ljava/lang/String;
+	public final fun getEtag ()Ljava/lang/String;
+	public final fun getPath ()Ljava/lang/String;
+	public final fun getRef ()Lcom/raulshma/kairn/core/ArtifactRef;
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun getSizeBytes ()J
+	public final fun getValidatorTag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/core/StoredArtifact$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/StoredArtifact$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/core/StoredArtifact;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/core/StoredArtifact;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/StoredArtifact$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/core/UpdateController : kotlinx/coroutines/CoroutineScope {
+	public final fun cancel ()V
+	public final fun checkForUpdates (Lcom/raulshma/kairn/core/CheckTrigger;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun checkForUpdates$default (Lcom/raulshma/kairn/core/UpdateController;Lcom/raulshma/kairn/core/CheckTrigger;Lkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+	public final fun dispose ()V
+	public final fun download (Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun getCoroutineContext ()Lkotlin/coroutines/CoroutineContext;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun initialize (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun install (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun requestInstallPermission (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun retry (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun skip (Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun snooze-8Mi8wO0 (Lcom/raulshma/kairn/core/ReleaseInfo;JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public static synthetic fun snooze-8Mi8wO0$default (Lcom/raulshma/kairn/core/UpdateController;Lcom/raulshma/kairn/core/ReleaseInfo;JLkotlin/coroutines/Continuation;ILjava/lang/Object;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/core/UpdateEnvironment {
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/util/Set;Ljava/util/List;Lcom/raulshma/kairn/core/FormFactor;Ljava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/util/Set;Ljava/util/List;Lcom/raulshma/kairn/core/FormFactor;Ljava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lcom/raulshma/kairn/core/FormFactor;
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Ljava/util/Set;Ljava/util/List;Lcom/raulshma/kairn/core/FormFactor;Ljava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdateEnvironment;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateEnvironment;Lcom/raulshma/kairn/core/AppVersion;Ljava/util/Set;Ljava/util/List;Lcom/raulshma/kairn/core/FormFactor;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateEnvironment;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getFormFactor ()Lcom/raulshma/kairn/core/FormFactor;
+	public final fun getInstallationId ()Ljava/lang/String;
+	public final fun getLocale ()Ljava/lang/String;
+	public final fun getSupportedAbis ()Ljava/util/List;
+	public final fun getSupportedFormats ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class com/raulshma/kairn/core/UpdateFailure : java/lang/Throwable {
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$HttpError : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (I)V
+	public final fun component1 ()I
+	public final fun copy (I)Lcom/raulshma/kairn/core/UpdateFailure$HttpError;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$HttpError;IILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$HttpError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStatusCode ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$InstallCancelledByUser : com/raulshma/kairn/core/UpdateFailure {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/UpdateFailure$InstallCancelledByUser;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$InstallError : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (ILjava/lang/String;)V
+	public synthetic fun <init> (ILjava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (ILjava/lang/String;)Lcom/raulshma/kairn/core/UpdateFailure$InstallError;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$InstallError;ILjava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$InstallError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getPlatformCode ()I
+	public final fun getPlatformMessage ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$InsufficientStorage : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (JJ)V
+	public final fun component1 ()J
+	public final fun component2 ()J
+	public final fun copy (JJ)Lcom/raulshma/kairn/core/UpdateFailure$InsufficientStorage;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$InsufficientStorage;JJILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$InsufficientStorage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAvailableBytes ()J
+	public final fun getRequiredBytes ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$InvalidConfiguration : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdateFailure$InvalidConfiguration;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$InvalidConfiguration;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$InvalidConfiguration;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$NetworkUnavailable : com/raulshma/kairn/core/UpdateFailure {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/UpdateFailure$NetworkUnavailable;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$NoCompatibleAsset : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;)Lcom/raulshma/kairn/core/UpdateFailure$NoCompatibleAsset;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$NoCompatibleAsset;Lcom/raulshma/kairn/core/ReleaseInfo;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$NoCompatibleAsset;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$RateLimited : com/raulshma/kairn/core/UpdateFailure {
+	public synthetic fun <init> (Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-FghU774 ()Lkotlin/time/Duration;
+	public final fun copy-BwNAW2A (Lkotlin/time/Duration;)Lcom/raulshma/kairn/core/UpdateFailure$RateLimited;
+	public static synthetic fun copy-BwNAW2A$default (Lcom/raulshma/kairn/core/UpdateFailure$RateLimited;Lkotlin/time/Duration;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$RateLimited;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRetryAfter-FghU774 ()Lkotlin/time/Duration;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$StorageError : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdateFailure$StorageError;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$StorageError;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$StorageError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$Timeout : com/raulshma/kairn/core/UpdateFailure {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/UpdateFailure$Timeout;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$UnknownError : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdateFailure$UnknownError;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$UnknownError;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$UnknownError;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getDetail ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateFailure$VerificationFailed : com/raulshma/kairn/core/UpdateFailure {
+	public fun <init> (Lcom/raulshma/kairn/core/VerificationFailureReason;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public final fun copy (Lcom/raulshma/kairn/core/VerificationFailureReason;)Lcom/raulshma/kairn/core/UpdateFailure$VerificationFailed;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateFailure$VerificationFailed;Lcom/raulshma/kairn/core/VerificationFailureReason;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateFailure$VerificationFailed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdateKit {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/UpdateKit;
+	public final fun create (Lkotlin/jvm/functions/Function1;)Lcom/raulshma/kairn/core/UpdateController;
+}
+
+public final class com/raulshma/kairn/core/UpdateKitBuilder {
+	public field currentVersion Lcom/raulshma/kairn/core/AppVersion;
+	public field downloader Lcom/raulshma/kairn/core/ArtifactDownloader;
+	public field http Lcom/raulshma/kairn/core/HttpTransport;
+	public field installationId Ljava/lang/String;
+	public field platform Lcom/raulshma/kairn/core/UpdatePlatform;
+	public field source Lcom/raulshma/kairn/core/ReleaseSource;
+	public field storage Lcom/raulshma/kairn/core/UpdateStorage;
+	public fun <init> ()V
+	public final fun build ()Lcom/raulshma/kairn/core/UpdateController;
+	public final fun getArtifactStore ()Lcom/raulshma/kairn/core/ArtifactStore;
+	public final fun getClock ()Lcom/raulshma/kairn/core/Clock;
+	public final fun getCurrentVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getDisabledReason ()Lcom/raulshma/kairn/core/DisabledReason;
+	public final fun getDownloader ()Lcom/raulshma/kairn/core/ArtifactDownloader;
+	public final fun getFormFactor ()Lcom/raulshma/kairn/core/FormFactor;
+	public final fun getHttp ()Lcom/raulshma/kairn/core/HttpTransport;
+	public final fun getInstallationId ()Ljava/lang/String;
+	public final fun getLocale ()Ljava/lang/String;
+	public final fun getMatcher ()Lcom/raulshma/kairn/core/AssetMatcher;
+	public final fun getPlatform ()Lcom/raulshma/kairn/core/UpdatePlatform;
+	public final fun getPolicy ()Lcom/raulshma/kairn/core/UpdatePolicy;
+	public final fun getPolicyConfig ()Lcom/raulshma/kairn/core/PolicyConfig;
+	public final fun getScope ()Lkotlinx/coroutines/CoroutineScope;
+	public final fun getSecurity ()Lcom/raulshma/kairn/core/SecurityConfig;
+	public final fun getSource ()Lcom/raulshma/kairn/core/ReleaseSource;
+	public final fun getStorage ()Lcom/raulshma/kairn/core/UpdateStorage;
+	public final fun getSupportedAbis ()Ljava/util/List;
+	public final fun getSupportedFormats ()Ljava/util/Set;
+	public final fun getUrlValidator ()Lcom/raulshma/kairn/core/UrlValidator;
+	public final fun getValidatorTag ()Ljava/lang/String;
+	public final fun getVersionCode ()Ljava/lang/Long;
+	public final fun setArtifactStore (Lcom/raulshma/kairn/core/ArtifactStore;)V
+	public final fun setClock (Lcom/raulshma/kairn/core/Clock;)V
+	public final fun setCurrentVersion (Lcom/raulshma/kairn/core/AppVersion;)V
+	public final fun setDisabledReason (Lcom/raulshma/kairn/core/DisabledReason;)V
+	public final fun setDownloader (Lcom/raulshma/kairn/core/ArtifactDownloader;)V
+	public final fun setFormFactor (Lcom/raulshma/kairn/core/FormFactor;)V
+	public final fun setHttp (Lcom/raulshma/kairn/core/HttpTransport;)V
+	public final fun setInstallationId (Ljava/lang/String;)V
+	public final fun setLocale (Ljava/lang/String;)V
+	public final fun setMatcher (Lcom/raulshma/kairn/core/AssetMatcher;)V
+	public final fun setPlatform (Lcom/raulshma/kairn/core/UpdatePlatform;)V
+	public final fun setPolicy (Lcom/raulshma/kairn/core/UpdatePolicy;)V
+	public final fun setPolicyConfig (Lcom/raulshma/kairn/core/PolicyConfig;)V
+	public final fun setScope (Lkotlinx/coroutines/CoroutineScope;)V
+	public final fun setSecurity (Lcom/raulshma/kairn/core/SecurityConfig;)V
+	public final fun setSource (Lcom/raulshma/kairn/core/ReleaseSource;)V
+	public final fun setStorage (Lcom/raulshma/kairn/core/UpdateStorage;)V
+	public final fun setSupportedAbis (Ljava/util/List;)V
+	public final fun setSupportedFormats (Ljava/util/Set;)V
+	public final fun setUrlValidator (Lcom/raulshma/kairn/core/UrlValidator;)V
+	public final fun setValidatorTag (Ljava/lang/String;)V
+	public final fun setVersionCode (Ljava/lang/Long;)V
+}
+
+public final class com/raulshma/kairn/core/UpdateKitConfig {
+	public fun <init> (Lcom/raulshma/kairn/core/UpdateEnvironment;Lcom/raulshma/kairn/core/ReleaseSource;Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/UpdateStorage;Lcom/raulshma/kairn/core/UpdatePlatform;Lcom/raulshma/kairn/core/ArtifactDownloader;Lcom/raulshma/kairn/core/ArtifactStore;Lcom/raulshma/kairn/core/Clock;Lcom/raulshma/kairn/core/UpdatePolicy;Lcom/raulshma/kairn/core/AssetMatcher;Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/SecurityConfig;Lcom/raulshma/kairn/core/UrlValidator;Ljava/lang/String;Lcom/raulshma/kairn/core/DisabledReason;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/UpdateEnvironment;Lcom/raulshma/kairn/core/ReleaseSource;Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/UpdateStorage;Lcom/raulshma/kairn/core/UpdatePlatform;Lcom/raulshma/kairn/core/ArtifactDownloader;Lcom/raulshma/kairn/core/ArtifactStore;Lcom/raulshma/kairn/core/Clock;Lcom/raulshma/kairn/core/UpdatePolicy;Lcom/raulshma/kairn/core/AssetMatcher;Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/SecurityConfig;Lcom/raulshma/kairn/core/UrlValidator;Ljava/lang/String;Lcom/raulshma/kairn/core/DisabledReason;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/UpdateEnvironment;
+	public final fun component10 ()Lcom/raulshma/kairn/core/AssetMatcher;
+	public final fun component11 ()Lcom/raulshma/kairn/core/PolicyConfig;
+	public final fun component12 ()Lcom/raulshma/kairn/core/SecurityConfig;
+	public final fun component13 ()Lcom/raulshma/kairn/core/UrlValidator;
+	public final fun component14 ()Ljava/lang/String;
+	public final fun component15 ()Lcom/raulshma/kairn/core/DisabledReason;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseSource;
+	public final fun component3 ()Lcom/raulshma/kairn/core/HttpTransport;
+	public final fun component4 ()Lcom/raulshma/kairn/core/UpdateStorage;
+	public final fun component5 ()Lcom/raulshma/kairn/core/UpdatePlatform;
+	public final fun component6 ()Lcom/raulshma/kairn/core/ArtifactDownloader;
+	public final fun component7 ()Lcom/raulshma/kairn/core/ArtifactStore;
+	public final fun component8 ()Lcom/raulshma/kairn/core/Clock;
+	public final fun component9 ()Lcom/raulshma/kairn/core/UpdatePolicy;
+	public final fun copy (Lcom/raulshma/kairn/core/UpdateEnvironment;Lcom/raulshma/kairn/core/ReleaseSource;Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/UpdateStorage;Lcom/raulshma/kairn/core/UpdatePlatform;Lcom/raulshma/kairn/core/ArtifactDownloader;Lcom/raulshma/kairn/core/ArtifactStore;Lcom/raulshma/kairn/core/Clock;Lcom/raulshma/kairn/core/UpdatePolicy;Lcom/raulshma/kairn/core/AssetMatcher;Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/SecurityConfig;Lcom/raulshma/kairn/core/UrlValidator;Ljava/lang/String;Lcom/raulshma/kairn/core/DisabledReason;)Lcom/raulshma/kairn/core/UpdateKitConfig;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdateKitConfig;Lcom/raulshma/kairn/core/UpdateEnvironment;Lcom/raulshma/kairn/core/ReleaseSource;Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/UpdateStorage;Lcom/raulshma/kairn/core/UpdatePlatform;Lcom/raulshma/kairn/core/ArtifactDownloader;Lcom/raulshma/kairn/core/ArtifactStore;Lcom/raulshma/kairn/core/Clock;Lcom/raulshma/kairn/core/UpdatePolicy;Lcom/raulshma/kairn/core/AssetMatcher;Lcom/raulshma/kairn/core/PolicyConfig;Lcom/raulshma/kairn/core/SecurityConfig;Lcom/raulshma/kairn/core/UrlValidator;Ljava/lang/String;Lcom/raulshma/kairn/core/DisabledReason;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdateKitConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifactStore ()Lcom/raulshma/kairn/core/ArtifactStore;
+	public final fun getAssetMatcher ()Lcom/raulshma/kairn/core/AssetMatcher;
+	public final fun getClock ()Lcom/raulshma/kairn/core/Clock;
+	public final fun getDisabledReason ()Lcom/raulshma/kairn/core/DisabledReason;
+	public final fun getDownloader ()Lcom/raulshma/kairn/core/ArtifactDownloader;
+	public final fun getEnvironment ()Lcom/raulshma/kairn/core/UpdateEnvironment;
+	public final fun getHttp ()Lcom/raulshma/kairn/core/HttpTransport;
+	public final fun getPlatform ()Lcom/raulshma/kairn/core/UpdatePlatform;
+	public final fun getPolicy ()Lcom/raulshma/kairn/core/UpdatePolicy;
+	public final fun getPolicyConfig ()Lcom/raulshma/kairn/core/PolicyConfig;
+	public final fun getSecurity ()Lcom/raulshma/kairn/core/SecurityConfig;
+	public final fun getSource ()Lcom/raulshma/kairn/core/ReleaseSource;
+	public final fun getStorage ()Lcom/raulshma/kairn/core/UpdateStorage;
+	public final fun getUrlValidator ()Lcom/raulshma/kairn/core/UrlValidator;
+	public final fun getValidatorTag ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/raulshma/kairn/core/UpdatePhase {
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Available : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UpdateUrgency;Z)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun component3 ()Lcom/raulshma/kairn/core/UpdateUrgency;
+	public final fun component4 ()Z
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UpdateUrgency;Z)Lcom/raulshma/kairn/core/UpdatePhase$Available;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Available;Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/UpdateUrgency;ZILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Available;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAsset ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun getCanSkip ()Z
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun getUrgency ()Lcom/raulshma/kairn/core/UpdateUrgency;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Checking : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/CheckTrigger;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/CheckTrigger;
+	public final fun copy (Lcom/raulshma/kairn/core/CheckTrigger;)Lcom/raulshma/kairn/core/UpdatePhase$Checking;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Checking;Lcom/raulshma/kairn/core/CheckTrigger;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Checking;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getTrigger ()Lcom/raulshma/kairn/core/CheckTrigger;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Disabled : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/DisabledReason;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/DisabledReason;
+	public final fun copy (Lcom/raulshma/kairn/core/DisabledReason;)Lcom/raulshma/kairn/core/UpdatePhase$Disabled;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Disabled;Lcom/raulshma/kairn/core/DisabledReason;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Disabled;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getReason ()Lcom/raulshma/kairn/core/DisabledReason;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Downloading : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/DownloadProgress;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun component3 ()Lcom/raulshma/kairn/core/DownloadProgress;
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/DownloadProgress;)Lcom/raulshma/kairn/core/UpdatePhase$Downloading;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Downloading;Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/DownloadProgress;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Downloading;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAsset ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun getProgress ()Lcom/raulshma/kairn/core/DownloadProgress;
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Failed : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/UpdateFailure;Lcom/raulshma/kairn/core/UpdateStage;ZLcom/raulshma/kairn/core/ReleaseInfo;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/UpdateFailure;Lcom/raulshma/kairn/core/UpdateStage;ZLcom/raulshma/kairn/core/ReleaseInfo;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/UpdateFailure;
+	public final fun component2 ()Lcom/raulshma/kairn/core/UpdateStage;
+	public final fun component3 ()Z
+	public final fun component4 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun copy (Lcom/raulshma/kairn/core/UpdateFailure;Lcom/raulshma/kairn/core/UpdateStage;ZLcom/raulshma/kairn/core/ReleaseInfo;)Lcom/raulshma/kairn/core/UpdatePhase$Failed;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Failed;Lcom/raulshma/kairn/core/UpdateFailure;Lcom/raulshma/kairn/core/UpdateStage;ZLcom/raulshma/kairn/core/ReleaseInfo;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Failed;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Lcom/raulshma/kairn/core/UpdateFailure;
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun getRetryable ()Z
+	public final fun getStage ()Lcom/raulshma/kairn/core/UpdateStage;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Idle : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdatePhase$Idle;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Idle;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Idle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLastCheckedAt ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Installing : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdatePhase$Installing;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Installing;Lcom/raulshma/kairn/core/ReleaseInfo;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Installing;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun getSessionId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$PermissionRequired : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/InstallPermission;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/InstallPermission;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Lcom/raulshma/kairn/core/VerifiedArtifact;
+	public final fun component3 ()Lcom/raulshma/kairn/core/InstallPermission;
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/InstallPermission;)Lcom/raulshma/kairn/core/UpdatePhase$PermissionRequired;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$PermissionRequired;Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/InstallPermission;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$PermissionRequired;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifact ()Lcom/raulshma/kairn/core/VerifiedArtifact;
+	public final fun getPermission ()Lcom/raulshma/kairn/core/InstallPermission;
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$ReadyToInstall : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/VerifiedArtifact;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Lcom/raulshma/kairn/core/VerifiedArtifact;
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/VerifiedArtifact;)Lcom/raulshma/kairn/core/UpdatePhase$ReadyToInstall;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$ReadyToInstall;Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/VerifiedArtifact;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$ReadyToInstall;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArtifact ()Lcom/raulshma/kairn/core/VerifiedArtifact;
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$UpToDate : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdatePhase$UpToDate;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$UpToDate;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$UpToDate;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCheckedAt ()Ljava/lang/String;
+	public final fun getCurrent ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/UpdatePhase$Verifying : com/raulshma/kairn/core/UpdatePhase {
+	public fun <init> (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/VerificationStage;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun component3 ()Lcom/raulshma/kairn/core/VerificationStage;
+	public final fun copy (Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/VerificationStage;)Lcom/raulshma/kairn/core/UpdatePhase$Verifying;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/UpdatePhase$Verifying;Lcom/raulshma/kairn/core/ReleaseInfo;Lcom/raulshma/kairn/core/ReleaseAsset;Lcom/raulshma/kairn/core/VerificationStage;ILjava/lang/Object;)Lcom/raulshma/kairn/core/UpdatePhase$Verifying;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAsset ()Lcom/raulshma/kairn/core/ReleaseAsset;
+	public final fun getRelease ()Lcom/raulshma/kairn/core/ReleaseInfo;
+	public final fun getStage ()Lcom/raulshma/kairn/core/VerificationStage;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/raulshma/kairn/core/UpdatePlatform {
+	public abstract fun audit (Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun canInstall ()Z
+	public abstract fun install (Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/ReleaseInfo;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun requestInstallPermission (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public abstract interface class com/raulshma/kairn/core/UpdatePolicy {
+	public abstract fun evaluate (Lcom/raulshma/kairn/core/PolicyInput;)Lcom/raulshma/kairn/core/PolicyDecision;
+}
+
+public final class com/raulshma/kairn/core/UpdateStage : java/lang/Enum {
+	public static final field CHECK Lcom/raulshma/kairn/core/UpdateStage;
+	public static final field DOWNLOAD Lcom/raulshma/kairn/core/UpdateStage;
+	public static final field INSTALL Lcom/raulshma/kairn/core/UpdateStage;
+	public static final field PERMISSION Lcom/raulshma/kairn/core/UpdateStage;
+	public static final field VERIFY Lcom/raulshma/kairn/core/UpdateStage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdateStage;
+	public static fun values ()[Lcom/raulshma/kairn/core/UpdateStage;
+}
+
+public abstract interface class com/raulshma/kairn/core/UpdateStorage {
+	public abstract fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun write (Lcom/raulshma/kairn/core/StorageSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/core/UpdateUrgency : java/lang/Enum {
+	public static final field MANDATORY Lcom/raulshma/kairn/core/UpdateUrgency;
+	public static final field OPTIONAL Lcom/raulshma/kairn/core/UpdateUrgency;
+	public static final field RECOMMENDED Lcom/raulshma/kairn/core/UpdateUrgency;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/UpdateUrgency;
+	public static fun values ()[Lcom/raulshma/kairn/core/UpdateUrgency;
+}
+
+public abstract interface class com/raulshma/kairn/core/UrlValidator {
+	public abstract fun isAllowed (Ljava/lang/String;)Z
+}
+
+public final class com/raulshma/kairn/core/VerificationFailureReason : java/lang/Enum {
+	public static final field DIGEST_MISMATCH Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field DOWNGRADE_BLOCKED Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field INVALID_DIGEST Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field INVALID_SIGNATURE Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field MISSING_DIGEST Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field PACKAGE_ID_MISMATCH Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field SIGNING_CERTIFICATE_MISMATCH Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field SIZE_MISMATCH Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static final field UNTRUSTED_URL Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/VerificationFailureReason;
+	public static fun values ()[Lcom/raulshma/kairn/core/VerificationFailureReason;
+}
+
+public final class com/raulshma/kairn/core/VerificationStage : java/lang/Enum {
+	public static final field DIGEST Lcom/raulshma/kairn/core/VerificationStage;
+	public static final field PACKAGE_ID Lcom/raulshma/kairn/core/VerificationStage;
+	public static final field SIGNING_CERTIFICATE Lcom/raulshma/kairn/core/VerificationStage;
+	public static final field SIZE Lcom/raulshma/kairn/core/VerificationStage;
+	public static final field VERSION Lcom/raulshma/kairn/core/VerificationStage;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/VerificationStage;
+	public static fun values ()[Lcom/raulshma/kairn/core/VerificationStage;
+}
+
+public final class com/raulshma/kairn/core/VerifiedArtifact {
+	public fun <init> (Lcom/raulshma/kairn/core/StoredArtifact;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/StoredArtifact;
+	public final fun copy (Lcom/raulshma/kairn/core/StoredArtifact;)Lcom/raulshma/kairn/core/VerifiedArtifact;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/VerifiedArtifact;Lcom/raulshma/kairn/core/StoredArtifact;ILjava/lang/Object;)Lcom/raulshma/kairn/core/VerifiedArtifact;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getStored ()Lcom/raulshma/kairn/core/StoredArtifact;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/VersionBump : java/lang/Enum {
+	public static final field MAJOR Lcom/raulshma/kairn/core/VersionBump;
+	public static final field MINOR Lcom/raulshma/kairn/core/VersionBump;
+	public static final field PATCH Lcom/raulshma/kairn/core/VersionBump;
+	public static final field PRERELEASE Lcom/raulshma/kairn/core/VersionBump;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/VersionBump;
+	public static fun values ()[Lcom/raulshma/kairn/core/VersionBump;
+}
+
+public abstract interface class com/raulshma/kairn/core/VersionComparator {
+	public abstract fun compare (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/AppVersion;)I
+}
+
+public final class com/raulshma/kairn/core/VersionComparators {
+	public static final field INSTANCE Lcom/raulshma/kairn/core/VersionComparators;
+	public final fun getCalVer ()Lcom/raulshma/kairn/core/VersionComparator;
+	public final fun getSemVer ()Lcom/raulshma/kairn/core/VersionComparator;
+	public final fun getVersionCode ()Lcom/raulshma/kairn/core/VersionComparator;
+	public final fun parse (Ljava/lang/String;Z)Lcom/raulshma/kairn/core/VersionComparators$ParsedVersion;
+	public static synthetic fun parse$default (Lcom/raulshma/kairn/core/VersionComparators;Ljava/lang/String;ZILjava/lang/Object;)Lcom/raulshma/kairn/core/VersionComparators$ParsedVersion;
+}
+
+public final class com/raulshma/kairn/core/VersionComparators$ParsedVersion {
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
+	public final fun component1 ()Ljava/util/List;
+	public final fun component2 ()Ljava/util/List;
+	public final fun copy (Ljava/util/List;Ljava/util/List;)Lcom/raulshma/kairn/core/VersionComparators$ParsedVersion;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/core/VersionComparators$ParsedVersion;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/raulshma/kairn/core/VersionComparators$ParsedVersion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCore ()Ljava/util/List;
+	public final fun getPrerelease ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/core/VersionKt {
+	public static final fun normalizeTag (Ljava/lang/String;)Ljava/lang/String;
+	public static final fun versionBump (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/AppVersion;)Lcom/raulshma/kairn/core/VersionBump;
+}
+
+public final class com/raulshma/kairn/core/VersionScheme : java/lang/Enum {
+	public static final field CALVER Lcom/raulshma/kairn/core/VersionScheme;
+	public static final field SEMVER Lcom/raulshma/kairn/core/VersionScheme;
+	public static final field VERSION_CODE Lcom/raulshma/kairn/core/VersionScheme;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/core/VersionScheme;
+	public static fun values ()[Lcom/raulshma/kairn/core/VersionScheme;
+}
+

@@ -1,0 +1,26 @@
+public final class com/raulshma/kairn/storage/datastore/DataStoreUpdateStorage : com/raulshma/kairn/core/UpdateStorage {
+	public static final field Companion Lcom/raulshma/kairn/storage/datastore/DataStoreUpdateStorage$Companion;
+	public fun <init> (Landroidx/datastore/core/DataStore;)V
+	public fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun write (Lcom/raulshma/kairn/core/StorageSnapshot;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/storage/datastore/DataStoreUpdateStorage$Companion {
+	public final fun create (Ljava/io/File;)Lcom/raulshma/kairn/storage/datastore/DataStoreUpdateStorage;
+	public final fun create (Ljava/io/File;Lkotlinx/coroutines/CoroutineScope;)Lcom/raulshma/kairn/storage/datastore/DataStoreUpdateStorage;
+}
+
+public final class com/raulshma/kairn/storage/datastore/DataStoreWhatsNewStorage : com/raulshma/kairn/whatsnew/WhatsNewStorage {
+	public static final field Companion Lcom/raulshma/kairn/storage/datastore/DataStoreWhatsNewStorage$Companion;
+	public fun <init> (Landroidx/datastore/core/DataStore;)V
+	public fun getSnapshots ()Lkotlinx/coroutines/flow/Flow;
+	public fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/storage/datastore/DataStoreWhatsNewStorage$Companion {
+	public final fun create (Ljava/io/File;)Lcom/raulshma/kairn/storage/datastore/DataStoreWhatsNewStorage;
+	public final fun create (Ljava/io/File;Lkotlinx/coroutines/CoroutineScope;)Lcom/raulshma/kairn/storage/datastore/DataStoreWhatsNewStorage;
+}
+

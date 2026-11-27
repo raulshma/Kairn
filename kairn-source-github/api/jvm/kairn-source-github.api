@@ -1,0 +1,116 @@
+public final class com/raulshma/kairn/source/github/GitHubCachedPage {
+	public static final field Companion Lcom/raulshma/kairn/source/github/GitHubCachedPage$Companion;
+	public fun <init> (ILjava/util/List;IZLjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (ILjava/util/List;IZLjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()I
+	public final fun component4 ()Z
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (ILjava/util/List;IZLjava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/source/github/GitHubCachedPage;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/source/github/GitHubCachedPage;ILjava/util/List;IZLjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/source/github/GitHubCachedPage;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getEtag ()Ljava/lang/String;
+	public final fun getHasNext ()Z
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getPage ()I
+	public final fun getRawCount ()I
+	public final fun getReleases ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/source/github/GitHubCachedPage$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/source/github/GitHubCachedPage$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/source/github/GitHubCachedPage;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/source/github/GitHubCachedPage;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/source/github/GitHubCachedPage$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/source/github/GitHubCachedReleases {
+	public static final field Companion Lcom/raulshma/kairn/source/github/GitHubCachedReleases$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Lkotlin/time/Instant;Ljava/util/List;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Lkotlin/time/Instant;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/lang/Long;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun component6 ()Ljava/util/List;
+	public final fun copy (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Lkotlin/time/Instant;Ljava/util/List;)Lcom/raulshma/kairn/source/github/GitHubCachedReleases;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/source/github/GitHubCachedReleases;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/Long;Lkotlin/time/Instant;Ljava/util/List;ILjava/lang/Object;)Lcom/raulshma/kairn/source/github/GitHubCachedReleases;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCacheKey ()Ljava/lang/String;
+	public final fun getEtag ()Ljava/lang/String;
+	public final fun getLastModified ()Ljava/lang/String;
+	public final fun getPages ()Ljava/util/List;
+	public final fun getRateLimitRemaining ()Ljava/lang/Long;
+	public final fun getRateLimitResetAt ()Lkotlin/time/Instant;
+	public final fun getReleases ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/source/github/GitHubCachedReleases$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/source/github/GitHubCachedReleases$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/source/github/GitHubCachedReleases;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/source/github/GitHubCachedReleases;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/source/github/GitHubCachedReleases$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public abstract interface class com/raulshma/kairn/source/github/GitHubMetadataCache {
+	public abstract fun load (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun remove (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun save (Ljava/lang/String;Lcom/raulshma/kairn/source/github/GitHubCachedReleases;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/source/github/GitHubMetadataCache$DefaultImpls {
+	public static fun remove (Lcom/raulshma/kairn/source/github/GitHubMetadataCache;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/source/github/GitHubReleaseConfig {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/Set;IILjava/lang/String;Ljava/lang/String;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Set;IILjava/lang/String;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Ljava/util/Set;
+	public final fun component3 ()I
+	public final fun component4 ()I
+	public final fun component5 ()Ljava/lang/String;
+	public final fun component6 ()Ljava/lang/String;
+	public final fun copy (Ljava/lang/String;Ljava/util/Set;IILjava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/source/github/GitHubReleaseConfig;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/source/github/GitHubReleaseConfig;Ljava/lang/String;Ljava/util/Set;IILjava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/source/github/GitHubReleaseConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAccessToken ()Ljava/lang/String;
+	public final fun getAllowedApiHosts ()Ljava/util/Set;
+	public final fun getApiBaseUrl ()Ljava/lang/String;
+	public final fun getMaxPages ()I
+	public final fun getPerPage ()I
+	public final fun getUserAgent ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/source/github/GitHubReleaseSource : com/raulshma/kairn/core/ReleaseSource {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/SecurityConfig;Lcom/raulshma/kairn/source/github/GitHubReleaseConfig;Lcom/raulshma/kairn/core/Clock;Lcom/raulshma/kairn/source/github/GitHubMetadataCache;Lcom/raulshma/kairn/core/UpdateStorage;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/SecurityConfig;Lcom/raulshma/kairn/source/github/GitHubReleaseConfig;Lcom/raulshma/kairn/core/Clock;Lcom/raulshma/kairn/source/github/GitHubMetadataCache;Lcom/raulshma/kairn/core/UpdateStorage;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun fetch (Lcom/raulshma/kairn/core/ReleaseChannel;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+

@@ -1,0 +1,353 @@
+public final class com/raulshma/kairn/whatsnew/BundledRelease {
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/ReleaseNotes;Ljava/lang/String;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/ReleaseNotes;Ljava/lang/String;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Lcom/raulshma/kairn/core/ReleaseNotes;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/ReleaseNotes;Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/BundledRelease;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/BundledRelease;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/ReleaseNotes;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/BundledRelease;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getNotes ()Lcom/raulshma/kairn/core/ReleaseNotes;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/whatsnew/CuratedRelease {
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;)Lcom/raulshma/kairn/whatsnew/CuratedRelease;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/CuratedRelease;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/CuratedRelease;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHighlights ()Ljava/util/List;
+	public final fun getPublishedAt ()Lkotlin/time/Instant;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/whatsnew/Highlight {
+	public static final field Companion Lcom/raulshma/kairn/whatsnew/Highlight$Companion;
+	public fun <init> (Lcom/raulshma/kairn/whatsnew/HighlightCategory;Ljava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/whatsnew/HighlightSource;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/whatsnew/HighlightCategory;Ljava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/whatsnew/HighlightSource;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Lcom/raulshma/kairn/whatsnew/HighlightSource;
+	public final fun copy (Lcom/raulshma/kairn/whatsnew/HighlightCategory;Ljava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/whatsnew/HighlightSource;)Lcom/raulshma/kairn/whatsnew/Highlight;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/Highlight;Lcom/raulshma/kairn/whatsnew/HighlightCategory;Ljava/lang/String;Ljava/lang/String;Lcom/raulshma/kairn/whatsnew/HighlightSource;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/Highlight;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActionId ()Ljava/lang/String;
+	public final fun getCategory ()Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public final fun getSource ()Lcom/raulshma/kairn/whatsnew/HighlightSource;
+	public final fun getText ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/whatsnew/Highlight$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/whatsnew/Highlight$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/whatsnew/Highlight;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/whatsnew/Highlight;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/Highlight$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/HighlightCategory : java/lang/Enum {
+	public static final field BREAKING Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public static final field FEATURE Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public static final field FIX Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public static final field IMPROVEMENT Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public static final field OTHER Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public static final field SECURITY Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+	public static fun values ()[Lcom/raulshma/kairn/whatsnew/HighlightCategory;
+}
+
+public final class com/raulshma/kairn/whatsnew/HighlightSource : java/lang/Enum {
+	public static final field BUNDLED Lcom/raulshma/kairn/whatsnew/HighlightSource;
+	public static final field CURATED Lcom/raulshma/kairn/whatsnew/HighlightSource;
+	public static final field REMOTE Lcom/raulshma/kairn/whatsnew/HighlightSource;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/HighlightSource;
+	public static fun values ()[Lcom/raulshma/kairn/whatsnew/HighlightSource;
+}
+
+public final class com/raulshma/kairn/whatsnew/InMemoryWhatsNewStorage : com/raulshma/kairn/whatsnew/WhatsNewStorage {
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun getSnapshots ()Lkotlinx/coroutines/flow/Flow;
+	public fun getSnapshots ()Lkotlinx/coroutines/flow/StateFlow;
+	public fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/whatsnew/MinimumSignificance : java/lang/Enum {
+	public static final field MAJOR Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public static final field MINOR Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public static final field PATCH Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public static final field PRERELEASE Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public final fun getRank ()I
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public static fun values ()[Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+}
+
+public final class com/raulshma/kairn/whatsnew/ParsedReleaseEntry {
+	public static final field Companion Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry$Companion;
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Ljava/lang/String;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Lkotlin/time/Instant;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;)Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;Lcom/raulshma/kairn/core/AppVersion;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHighlights ()Ljava/util/List;
+	public final fun getPublishedAt ()Lkotlin/time/Instant;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/whatsnew/ParsedReleaseEntry$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/ParsedReleaseEntry$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewAction {
+	public fun <init> (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)V
+	public final fun component1 ()Ljava/lang/String;
+	public final fun component2 ()Lkotlin/jvm/functions/Function1;
+	public final fun copy (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/raulshma/kairn/whatsnew/WhatsNewAction;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/WhatsNewAction;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/WhatsNewAction;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCallback ()Lkotlin/jvm/functions/Function1;
+	public final fun getId ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewBundle {
+	public static final field Companion Lcom/raulshma/kairn/whatsnew/WhatsNewBundle$Companion;
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component3 ()Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Ljava/util/List;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;Ljava/util/List;Ljava/util/List;)Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;Ljava/util/List;Ljava/util/List;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFromVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getHighlights ()Ljava/util/List;
+	public final fun getToVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getTransition ()Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public final fun getVersions ()Ljava/util/List;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/whatsnew/WhatsNewBundle$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/whatsnew/WhatsNewBundle$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewBundle$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewConfig {
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZZ)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Ljava/util/List;
+	public final fun component4 ()Ljava/util/Map;
+	public final fun component5 ()Z
+	public final fun component6 ()Z
+	public final fun copy (Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZZ)Lcom/raulshma/kairn/whatsnew/WhatsNewConfig;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/WhatsNewConfig;Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/util/List;Ljava/util/List;Ljava/util/Map;ZZILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/WhatsNewConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getActions ()Ljava/util/Map;
+	public final fun getBundled ()Ljava/util/List;
+	public final fun getCurated ()Ljava/util/List;
+	public final fun getIncludePrereleases ()Z
+	public final fun getMinimumSignificance ()Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public final fun getSilentFirstInstall ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewController {
+	public fun <init> (Lcom/raulshma/kairn/whatsnew/WhatsNewStorage;Lcom/raulshma/kairn/whatsnew/WhatsNewConfig;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/whatsnew/WhatsNewStorage;Lcom/raulshma/kairn/whatsnew/WhatsNewConfig;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun dismiss (Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun dismiss (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getHistoryFlow ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun getLastSeenVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getPending ()Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun initialize (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun markSeen (Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun markSeen (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun refresh (Lcom/raulshma/kairn/core/AppVersion;Ljava/util/List;Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun resolveAction (Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/WhatsNewAction;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewJsonParser {
+	public static final field INSTANCE Lcom/raulshma/kairn/whatsnew/WhatsNewJsonParser;
+	public final fun parse (Ljava/lang/String;I)Ljava/util/List;
+	public static synthetic fun parse$default (Lcom/raulshma/kairn/whatsnew/WhatsNewJsonParser;Ljava/lang/String;IILjava/lang/Object;)Ljava/util/List;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewMarkdownParser {
+	public static final field INSTANCE Lcom/raulshma/kairn/whatsnew/WhatsNewMarkdownParser;
+	public final fun parse (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/ReleaseNotes;Ljava/lang/String;Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;
+	public final fun parse (Lcom/raulshma/kairn/whatsnew/BundledRelease;Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;
+	public static synthetic fun parse$default (Lcom/raulshma/kairn/whatsnew/WhatsNewMarkdownParser;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/core/ReleaseNotes;Ljava/lang/String;Ljava/lang/String;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/ParsedReleaseEntry;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewSnapshot {
+	public static final field Companion Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot$Companion;
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/util/List;Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AppVersion;Ljava/util/List;Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Ljava/util/List;Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;)Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot;Lcom/raulshma/kairn/core/AppVersion;Ljava/util/List;Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCachedBundle ()Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public final fun getHistory ()Ljava/util/List;
+	public final fun getLastSeenVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/whatsnew/WhatsNewSnapshot$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/whatsnew/WhatsNewSnapshot;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewSnapshot$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewState {
+	public fun <init> ()V
+	public fun <init> (Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;Ljava/util/List;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;ZLjava/lang/Throwable;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;Ljava/util/List;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;ZLjava/lang/Throwable;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public final fun component2 ()Ljava/util/List;
+	public final fun component3 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component4 ()Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public final fun component5 ()Z
+	public final fun component6 ()Ljava/lang/Throwable;
+	public final fun copy (Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;Ljava/util/List;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;ZLjava/lang/Throwable;)Lcom/raulshma/kairn/whatsnew/WhatsNewState;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/WhatsNewState;Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;Ljava/util/List;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;ZLjava/lang/Throwable;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/WhatsNewState;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFailure ()Ljava/lang/Throwable;
+	public final fun getHistory ()Ljava/util/List;
+	public final fun getLastSeenVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun getPending ()Lcom/raulshma/kairn/whatsnew/WhatsNewBundle;
+	public final fun getTransition ()Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public fun hashCode ()I
+	public final fun isRefreshing ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/raulshma/kairn/whatsnew/WhatsNewStorage {
+	public abstract fun getSnapshots ()Lkotlinx/coroutines/flow/Flow;
+	public abstract fun read (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public abstract fun transaction (Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewTransition : java/lang/Enum {
+	public static final field DOWNGRADE Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public static final field FIRST_INSTALL Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public static final field SAME_INSTALL Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public static final field UPGRADE Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+	public static fun values ()[Lcom/raulshma/kairn/whatsnew/WhatsNewTransition;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewVersion {
+	public static final field Companion Lcom/raulshma/kairn/whatsnew/WhatsNewVersion$Companion;
+	public fun <init> (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Lcom/raulshma/kairn/core/AppVersion;
+	public final fun component2 ()Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public final fun component3 ()Ljava/lang/String;
+	public final fun component4 ()Ljava/util/List;
+	public final fun component5 ()Lkotlin/time/Instant;
+	public final fun copy (Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;)Lcom/raulshma/kairn/whatsnew/WhatsNewVersion;
+	public static synthetic fun copy$default (Lcom/raulshma/kairn/whatsnew/WhatsNewVersion;Lcom/raulshma/kairn/core/AppVersion;Lcom/raulshma/kairn/whatsnew/MinimumSignificance;Ljava/lang/String;Ljava/util/List;Lkotlin/time/Instant;ILjava/lang/Object;)Lcom/raulshma/kairn/whatsnew/WhatsNewVersion;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getHighlights ()Ljava/util/List;
+	public final fun getPublishedAt ()Lkotlin/time/Instant;
+	public final fun getSignificance ()Lcom/raulshma/kairn/whatsnew/MinimumSignificance;
+	public final fun getTitle ()Ljava/lang/String;
+	public final fun getVersion ()Lcom/raulshma/kairn/core/AppVersion;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final synthetic class com/raulshma/kairn/whatsnew/WhatsNewVersion$$serializer : kotlinx/serialization/internal/GeneratedSerializer {
+	public static final field INSTANCE Lcom/raulshma/kairn/whatsnew/WhatsNewVersion$$serializer;
+	public final fun childSerializers ()[Lkotlinx/serialization/KSerializer;
+	public final fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Lcom/raulshma/kairn/whatsnew/WhatsNewVersion;
+	public synthetic fun deserialize (Lkotlinx/serialization/encoding/Decoder;)Ljava/lang/Object;
+	public final fun getDescriptor ()Lkotlinx/serialization/descriptors/SerialDescriptor;
+	public final fun serialize (Lkotlinx/serialization/encoding/Encoder;Lcom/raulshma/kairn/whatsnew/WhatsNewVersion;)V
+	public synthetic fun serialize (Lkotlinx/serialization/encoding/Encoder;Ljava/lang/Object;)V
+	public fun typeParametersSerializers ()[Lkotlinx/serialization/KSerializer;
+}
+
+public final class com/raulshma/kairn/whatsnew/WhatsNewVersion$Companion {
+	public final fun serializer ()Lkotlinx/serialization/KSerializer;
+}
+

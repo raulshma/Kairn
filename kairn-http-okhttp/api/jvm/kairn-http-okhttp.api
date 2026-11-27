@@ -1,0 +1,51 @@
+public final class com/raulshma/kairn/http/okhttp/FileArtifactStore : com/raulshma/kairn/core/ArtifactStore {
+	public static final field Companion Lcom/raulshma/kairn/http/okhttp/FileArtifactStore$Companion;
+	public static final field DEFAULT_MAX_ARTIFACT_BYTES J
+	public static final field DEFAULT_MAX_SIDECAR_BYTES J
+	public static final field DEFAULT_STORAGE_MARGIN D
+	public fun <init> (Ljava/io/File;DJJ)V
+	public synthetic fun <init> (Ljava/io/File;DJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Ljava/io/File;Lcom/raulshma/kairn/core/SecurityConfig;)V
+	public fun availableBytes (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun begin (Lcom/raulshma/kairn/core/ReleaseAsset;JLjava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun cleanup (Lcom/raulshma/kairn/core/AppVersion;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun delete (Lcom/raulshma/kairn/core/StoredArtifact;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getDirectory ()Ljava/io/File;
+	public fun pending (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun revalidate (Lcom/raulshma/kairn/core/StoredArtifact;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/http/okhttp/FileArtifactStore$Companion {
+}
+
+public final class com/raulshma/kairn/http/okhttp/OkHttpArtifactDownloader : com/raulshma/kairn/core/ArtifactDownloader {
+	public static final field Companion Lcom/raulshma/kairn/http/okhttp/OkHttpArtifactDownloader$Companion;
+	public static final field DEFAULT_MAX_ARTIFACT_BYTES J
+	public static final field DEFAULT_STORAGE_MARGIN D
+	public fun <init> (Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/ArtifactStore;JD)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/ArtifactStore;JDILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lcom/raulshma/kairn/core/HttpTransport;Lcom/raulshma/kairn/core/ArtifactStore;Lcom/raulshma/kairn/core/SecurityConfig;)V
+	public fun download (Lcom/raulshma/kairn/core/DownloadRequest;Lkotlin/jvm/functions/Function1;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class com/raulshma/kairn/http/okhttp/OkHttpArtifactDownloader$Companion {
+	public final fun create (Lcom/raulshma/kairn/core/UrlValidator;Ljava/io/File;Lokhttp3/OkHttpClient;Lcom/raulshma/kairn/core/SecurityConfig;)Lcom/raulshma/kairn/http/okhttp/OkHttpArtifactDownloader;
+	public static synthetic fun create$default (Lcom/raulshma/kairn/http/okhttp/OkHttpArtifactDownloader$Companion;Lcom/raulshma/kairn/core/UrlValidator;Ljava/io/File;Lokhttp3/OkHttpClient;Lcom/raulshma/kairn/core/SecurityConfig;ILjava/lang/Object;)Lcom/raulshma/kairn/http/okhttp/OkHttpArtifactDownloader;
+}
+
+public final class com/raulshma/kairn/http/okhttp/OkHttpHttpTransport : com/raulshma/kairn/core/HttpTransport, java/lang/AutoCloseable {
+	public static final field Companion Lcom/raulshma/kairn/http/okhttp/OkHttpHttpTransport$Companion;
+	public static final field DEFAULT_METADATA_BYTES J
+	public static final field MAX_REDIRECTS I
+	public fun <init> (Lcom/raulshma/kairn/core/UrlValidator;JI)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/UrlValidator;JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Lcom/raulshma/kairn/core/UrlValidator;Lokhttp3/OkHttpClient;JI)V
+	public synthetic fun <init> (Lcom/raulshma/kairn/core/UrlValidator;Lokhttp3/OkHttpClient;JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun close ()V
+	public fun execute (Lcom/raulshma/kairn/core/HttpRequest;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getMaxMetadataBytes ()J
+}
+
+public final class com/raulshma/kairn/http/okhttp/OkHttpHttpTransport$Companion {
+}
+
