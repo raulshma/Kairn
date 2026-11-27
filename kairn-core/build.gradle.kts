@@ -11,7 +11,6 @@ kotlin {
     commonMain.dependencies {
       api(libs.kotlinx.coroutines.core)
       api(libs.kotlinx.serialization.json)
-      implementation(libs.kotlinx.datetime)
     }
     commonTest.dependencies {
       implementation(libs.kotlinx.coroutines.test)

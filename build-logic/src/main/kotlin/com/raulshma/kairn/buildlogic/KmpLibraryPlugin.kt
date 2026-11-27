@@ -34,5 +34,7 @@ class KmpLibraryPlugin : Plugin<Project> {
         withHostTest {}
         compilerOptions { jvmTarget.set(JvmTarget.JVM_17) }
       }
+
+    project.pluginManager.apply("com.raulshma.kairn.publishing")
   }
 }

@@ -7,6 +7,7 @@ plugins {
 dependencies {
   implementation(libs.android.gradle.plugin)
   implementation(libs.kotlin.gradle.plugin)
+  implementation(libs.dokka.gradle.plugin)
 }
 
 gradlePlugin {
@@ -22,6 +23,10 @@ gradlePlugin {
     register("kairnAndroidLibrary") {
       id = "com.raulshma.kairn.android.library"
       implementationClass = "com.raulshma.kairn.buildlogic.AndroidLibraryPlugin"
+    }
+    register("kairnPublishing") {
+      id = "com.raulshma.kairn.publishing"
+      implementationClass = "com.raulshma.kairn.buildlogic.KairnPublishingPlugin"
     }
   }
 }

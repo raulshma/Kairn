@@ -10,11 +10,10 @@ android {
 
 dependencies {
   val composeBom = platform(libs.androidx.compose.bom)
-  implementation(composeBom)
+  api(composeBom)
   api(project(":kairn-core"))
   api(project(":kairn-whatsnew"))
-  implementation(libs.androidx.compose.ui)
-  implementation(libs.androidx.compose.material3)
-  implementation(libs.androidx.lifecycle.runtime.compose)
+  api(libs.androidx.compose.ui)
+  api(libs.androidx.compose.material3)
   debugImplementation(libs.androidx.compose.ui.tooling)
 }

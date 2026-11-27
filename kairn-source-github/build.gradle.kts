@@ -9,7 +9,7 @@ kotlin {
   }
   sourceSets {
     commonMain.dependencies {
-      implementation(project(":kairn-core"))
+      api(project(":kairn-core"))
       implementation(libs.kotlinx.serialization.json)
     }
     jvmTest.dependencies {

@@ -15,5 +15,7 @@ class AndroidLibraryPlugin : Plugin<Project> {
       }
       testOptions.unitTests.isIncludeAndroidResources = true
     }
+
+    project.pluginManager.apply("com.raulshma.kairn.publishing")
   }
 }

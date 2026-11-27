@@ -12,8 +12,6 @@ kotlin {
       api(project(":kairn-core"))
       api(libs.kotlinx.coroutines.core)
       api(libs.kotlinx.serialization.json)
-      api(libs.kotlinx.datetime)
-      implementation(libs.kotlinx.collections.immutable)
     }
     commonTest.dependencies {
       implementation(libs.kotlinx.coroutines.test)

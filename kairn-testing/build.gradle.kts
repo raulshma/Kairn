@@ -8,9 +8,8 @@ kotlin {
   }
   sourceSets {
     commonMain.dependencies {
-      implementation(project(":kairn-core"))
-      implementation(libs.kotlinx.coroutines.core)
-      implementation(libs.kotlinx.datetime)
+      api(project(":kairn-core"))
+      api(libs.kotlinx.coroutines.core)
     }
   }
 }

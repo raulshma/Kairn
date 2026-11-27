@@ -7,7 +7,7 @@ android {
 }
 
 dependencies {
-  implementation(project(":kairn-core"))
+  api(project(":kairn-core"))
   implementation(libs.kotlinx.coroutines.core)
   testImplementation(libs.junit)
   testImplementation(libs.robolectric)
