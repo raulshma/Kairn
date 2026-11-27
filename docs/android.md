@@ -8,11 +8,11 @@ Use these published modules for the concrete Android self-update stack:
 
 ```kotlin
 dependencies {
-    implementation("com.raulshma.kairn:kairn-core:0.1.0")
-    implementation("com.raulshma.kairn:kairn-android:0.1.0")
-    implementation("com.raulshma.kairn:kairn-http-okhttp:0.1.0")
-    implementation("com.raulshma.kairn:kairn-source-github:0.1.0")
-    implementation("com.raulshma.kairn:kairn-storage-datastore:0.1.0")
+    implementation("com.raulshma.kairn:core:0.1.0")
+    implementation("com.raulshma.kairn:android:0.1.0")
+    implementation("com.raulshma.kairn:http-okhttp:0.1.0")
+    implementation("com.raulshma.kairn:source-github:0.1.0")
+    implementation("com.raulshma.kairn:storage-datastore:0.1.0")
 }
 ```
 

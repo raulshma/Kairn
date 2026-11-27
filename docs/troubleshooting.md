@@ -14,7 +14,7 @@ Check all of the following:
 2. Both variables are available to the Gradle process, not just an IDE terminal launched earlier.
 3. The repository URL is exactly `https://maven.pkg.github.com/raulshma/Kairn`.
 4. The PAT owner has access to the package and the credential block is in the active `dependencyResolutionManagement` repositories when `FAIL_ON_PROJECT_REPOS` is used.
-5. Group/artifact/version are exact: `com.raulshma.kairn:kairn-core:0.1.0`, for example.
+5. Group/artifact/version are exact: `com.raulshma.kairn:core:0.1.0`, for example.
 
 ```kotlin
 maven {
@@ -47,7 +47,7 @@ Kairn 0.1.0 publishes JVM and Android variants only. There are no native, deskto
 - Use the KMP dependencies in `commonMain` only for APIs implemented in common code.
 - Put `kairn-http-okhttp`, `kairn-source-github`, and `kairn-storage-datastore` in `jvmMain` and `androidMain`, not shared native source sets.
 - `kairn-android` and `kairn-ui-compose` are Android-only.
-- For a JVM-only consumer, use `implementation("com.raulshma.kairn:kairn-core:0.1.0")` and JVM adapter coordinates, not Android variants.
+- For a JVM-only consumer, use `implementation("com.raulshma.kairn:core:0.1.0")` and JVM adapter coordinates, not Android variants.
 - Consume Maven coordinates rather than `project(":kairn-...")`; project dependencies exist only inside this repository's sample build.
 
 If Kotlin metadata is unreadable, update to a Kotlin toolchain compatible with the library's Kotlin 2.4.21 build. For Android resource/manifest errors, install SDK 37 and use an AGP version compatible with the KMP Android plugin. Kairn's Android minimum is API 24 and bytecode targets JVM 17.

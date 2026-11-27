@@ -88,22 +88,22 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation("com.raulshma.kairn:kairn-core:0.1.0")
-            implementation("com.raulshma.kairn:kairn-whatsnew:0.1.0")
+            implementation("com.raulshma.kairn:core:0.1.0")
+            implementation("com.raulshma.kairn:whatsnew:0.1.0")
             // Optional for distribution-managed builds:
-            implementation("com.raulshma.kairn:kairn-noop:0.1.0")
+            implementation("com.raulshma.kairn:noop:0.1.0")
         }
         jvmMain.dependencies {
-            implementation("com.raulshma.kairn:kairn-http-okhttp:0.1.0")
-            implementation("com.raulshma.kairn:kairn-source-github:0.1.0")
-            implementation("com.raulshma.kairn:kairn-storage-datastore:0.1.0")
+            implementation("com.raulshma.kairn:http-okhttp:0.1.0")
+            implementation("com.raulshma.kairn:source-github:0.1.0")
+            implementation("com.raulshma.kairn:storage-datastore:0.1.0")
         }
         androidMain.dependencies {
-            implementation("com.raulshma.kairn:kairn-http-okhttp:0.1.0")
-            implementation("com.raulshma.kairn:kairn-source-github:0.1.0")
-            implementation("com.raulshma.kairn:kairn-storage-datastore:0.1.0")
-            implementation("com.raulshma.kairn:kairn-android:0.1.0")
-            implementation("com.raulshma.kairn:kairn-ui-compose:0.1.0")
+            implementation("com.raulshma.kairn:http-okhttp:0.1.0")
+            implementation("com.raulshma.kairn:source-github:0.1.0")
+            implementation("com.raulshma.kairn:storage-datastore:0.1.0")
+            implementation("com.raulshma.kairn:android:0.1.0")
+            implementation("com.raulshma.kairn:ui-compose:0.1.0")
         }
     }
 }
@@ -115,10 +115,10 @@ Only include adapters used by the target. A JVM host must provide its own `Updat
 
 ```kotlin
 dependencies {
-    implementation("com.raulshma.kairn:kairn-core:0.1.0")
-    implementation("com.raulshma.kairn:kairn-http-okhttp:0.1.0")
-    implementation("com.raulshma.kairn:kairn-source-github:0.1.0")
-    implementation("com.raulshma.kairn:kairn-storage-datastore:0.1.0")
+    implementation("com.raulshma.kairn:core:0.1.0")
+    implementation("com.raulshma.kairn:http-okhttp:0.1.0")
+    implementation("com.raulshma.kairn:source-github:0.1.0")
+    implementation("com.raulshma.kairn:storage-datastore:0.1.0")
 }
 ```
 
@@ -126,15 +126,15 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.raulshma.kairn:kairn-core:0.1.0")
-    implementation("com.raulshma.kairn:kairn-http-okhttp:0.1.0")
-    implementation("com.raulshma.kairn:kairn-source-github:0.1.0")
-    implementation("com.raulshma.kairn:kairn-storage-datastore:0.1.0")
-    implementation("com.raulshma.kairn:kairn-android:0.1.0")
+    implementation("com.raulshma.kairn:core:0.1.0")
+    implementation("com.raulshma.kairn:http-okhttp:0.1.0")
+    implementation("com.raulshma.kairn:source-github:0.1.0")
+    implementation("com.raulshma.kairn:storage-datastore:0.1.0")
+    implementation("com.raulshma.kairn:android:0.1.0")
 
     // Optional:
-    implementation("com.raulshma.kairn:kairn-whatsnew:0.1.0")
-    implementation("com.raulshma.kairn:kairn-ui-compose:0.1.0")
+    implementation("com.raulshma.kairn:whatsnew:0.1.0")
+    implementation("com.raulshma.kairn:ui-compose:0.1.0")
 }
 ```
 

@@ -22,6 +22,7 @@ class KairnPublishingPlugin : Plugin<Project> {
     project.group = project.providers.gradleProperty("kairnGroup").getOrElse("com.raulshma.kairn")
     project.version = project.providers.gradleProperty("kairnVersion").getOrElse("0.1.0")
 
+    val libraryName = project.name.removePrefix("kairn-")
     val githubOwner = project.providers.gradleProperty("kairnGithubOwner").getOrElse("raulshma")
     val githubRepository = project.providers.gradleProperty("kairnGithubRepository").getOrElse("Kairn")
     val repositoryUrl = "https://github.com/$githubOwner/$githubRepository"
@@ -82,6 +83,11 @@ class KairnPublishingPlugin : Plugin<Project> {
         }
       }
       publications.withType(MavenPublication::class.java).configureEach {
+        artifactId = when (name) {
+          "jvm" -> "$libraryName-jvm"
+          "android" -> "$libraryName-android"
+          else -> libraryName
+        }
         if (name == "kotlinMultiplatform" || name == "release") {
           artifact(javadocJar)
         }

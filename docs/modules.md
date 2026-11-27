@@ -4,15 +4,15 @@ Kairn 0.1.0 publishes nine library modules. Every coordinate uses group `com.rau
 
 | Module | Maven coordinate | Targets | Purpose |
 | --- | --- | --- | --- |
-| Core | `com.raulshma.kairn:kairn-core:0.1.0` | JVM, Android | Controller, ports, models, policy, matching, verification contracts |
-| What's New | `com.raulshma.kairn:kairn-whatsnew:0.1.0` | JVM, Android | Release-note aggregation and acknowledgment state |
-| OkHttp | `com.raulshma.kairn:kairn-http-okhttp:0.1.0` | JVM, Android | HTTPS transport, resumable downloader, private file artifact store |
-| GitHub | `com.raulshma.kairn:kairn-source-github:0.1.0` | JVM, Android | GitHub Releases source, checksum discovery, conditional metadata cache |
-| DataStore | `com.raulshma.kairn:kairn-storage-datastore:0.1.0` | JVM, Android | DataStore-backed update and What's New persistence |
-| Android | `com.raulshma.kairn:kairn-android:0.1.0` | Android | Package audit, unknown-sources permission, PackageInstaller integration |
-| Noop | `com.raulshma.kairn:kairn-noop:0.1.0` | JVM, Android | Disabled controller for distribution-managed installs |
-| Compose UI | `com.raulshma.kairn:kairn-ui-compose:0.1.0` | Android | Material 3 update overlay/settings and What's New UI |
-| Testing | `com.raulshma.kairn:kairn-testing:0.1.0` | JVM, Android | Deterministic clocks, storage, network, artifact, and platform fakes |
+| Core | `com.raulshma.kairn:core:0.1.0` | JVM, Android | Controller, ports, models, policy, matching, verification contracts |
+| What's New | `com.raulshma.kairn:whatsnew:0.1.0` | JVM, Android | Release-note aggregation and acknowledgment state |
+| OkHttp | `com.raulshma.kairn:http-okhttp:0.1.0` | JVM, Android | HTTPS transport, resumable downloader, private file artifact store |
+| GitHub | `com.raulshma.kairn:source-github:0.1.0` | JVM, Android | GitHub Releases source, checksum discovery, conditional metadata cache |
+| DataStore | `com.raulshma.kairn:storage-datastore:0.1.0` | JVM, Android | DataStore-backed update and What's New persistence |
+| Android | `com.raulshma.kairn:android:0.1.0` | Android | Package audit, unknown-sources permission, PackageInstaller integration |
+| Noop | `com.raulshma.kairn:noop:0.1.0` | JVM, Android | Disabled controller for distribution-managed installs |
+| Compose UI | `com.raulshma.kairn:ui-compose:0.1.0` | Android | Material 3 update overlay/settings and What's New UI |
+| Testing | `com.raulshma.kairn:testing:0.1.0` | JVM, Android | Deterministic clocks, storage, network, artifact, and platform fakes |
 
 All seven KMP libraries publish JVM and Android variants. Their common source sets share core contracts; concrete OkHttp, GitHub, DataStore, and artifact-storage implementations live in JVM/Android source sets as appropriate. The Android and Compose modules are Android-library publications. No module publishes native targets in 0.1.0.
 

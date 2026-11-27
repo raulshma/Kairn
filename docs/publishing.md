@@ -13,15 +13,15 @@ All nine library modules use:
 
 | Project | Artifact ID |
 | --- | --- |
-| `:kairn-core` | `kairn-core` |
-| `:kairn-whatsnew` | `kairn-whatsnew` |
-| `:kairn-http-okhttp` | `kairn-http-okhttp` |
-| `:kairn-source-github` | `kairn-source-github` |
-| `:kairn-storage-datastore` | `kairn-storage-datastore` |
-| `:kairn-android` | `kairn-android` |
-| `:kairn-noop` | `kairn-noop` |
-| `:kairn-ui-compose` | `kairn-ui-compose` |
-| `:kairn-testing` | `kairn-testing` |
+| `:kairn-core` | `core` |
+| `:kairn-whatsnew` | `whatsnew` |
+| `:kairn-http-okhttp` | `http-okhttp` |
+| `:kairn-source-github` | `source-github` |
+| `:kairn-storage-datastore` | `storage-datastore` |
+| `:kairn-android` | `android` |
+| `:kairn-noop` | `noop` |
+| `:kairn-ui-compose` | `ui-compose` |
+| `:kairn-testing` | `testing` |
 
 `app` and build logic are not published. KMP modules publish JVM/Android variants, Gradle module metadata, sources, and Dokka-generated Javadoc. Android modules publish their release AAR variant with sources and Javadoc.
 
@@ -171,7 +171,7 @@ After publication, verify that every package is visible to the intended audience
 5. Check out that exact tag in the publishing environment and publish all modules to GitHub Packages.
 6. Create a GitHub Release for `v0.1.0` with the [0.1.0 changelog](../CHANGELOG.md#010---2026-11-28).
 7. If the release is also used to distribute a sample/demo APK, attach the APK and correct SHA-256 checksums. Maven library publication and app update assets are separate processes.
-8. Resolve all nine packages from a clean consumer project using a read-only `read:packages` credential.
+8. Resolve all nine root modules and their platform variants from clean consumer projects using a read-only `read:packages` credential.
 
 Dokka source links and release metadata are version-derived. Avoid publishing `0.1.0` from an untagged or different commit if the release is meant to represent tag `v0.1.0`.
 
@@ -195,8 +195,8 @@ In a separate project, add the GitHub Packages repository with a read-only class
 
 ```kotlin
 dependencies {
-    implementation("com.raulshma.kairn:kairn-core:0.1.0")
-    implementation("com.raulshma.kairn:kairn-android:0.1.0")
+    implementation("com.raulshma.kairn:core:0.1.0")
+    implementation("com.raulshma.kairn:android:0.1.0")
 }
 ```
 
