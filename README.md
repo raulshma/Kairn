@@ -33,15 +33,15 @@ All artifacts use group `com.raulshma.kairn` and version `0.1.0`.
 
 | Artifact ID | Purpose |
 | --- | --- |
-| `kairn-core` | Update models, policy, controller, verification, and adapter interfaces |
-| `kairn-whatsnew` | Release-note parsing, cumulative bundles, history, and acknowledgment |
-| `kairn-http-okhttp` | OkHttp transport/downloader and private file artifact store |
-| `kairn-source-github` | GitHub Releases source and metadata cache contracts |
-| `kairn-storage-datastore` | DataStore implementations for update and What's New state |
-| `kairn-android` | Android APK audit, permission flow, and package installation |
-| `kairn-noop` | Disabled controller for externally managed distribution |
-| `kairn-ui-compose` | Android Compose update and What's New presentation |
-| `kairn-testing` | Fake clocks, storage, HTTP, artifacts, platforms, and release fixtures |
+| `core` | Update models, policy, controller, verification, and adapter interfaces |
+| `whatsnew` | Release-note parsing, cumulative bundles, history, and acknowledgment |
+| `http-okhttp` | OkHttp transport/downloader and private file artifact store |
+| `source-github` | GitHub Releases source and metadata cache contracts |
+| `storage-datastore` | DataStore implementations for update and What's New state |
+| `android` | Android APK audit, permission flow, and package installation |
+| `noop` | Disabled controller for externally managed distribution |
+| `ui-compose` | Android Compose update and What's New presentation |
+| `testing` | Fake clocks, storage, HTTP, artifacts, platforms, and release fixtures |
 
 See [Modules](docs/modules.md) for coordinates, entry points, and selection guidance.
 
