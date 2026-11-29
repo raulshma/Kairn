@@ -7,7 +7,12 @@ import kotlin.time.Instant
 
 data class PolicyConfig(
   val channel: ReleaseChannel = ReleaseChannel.STABLE,
+  /** Legacy shorthand: regex over the normalized version, overriding the default channel rule. */
   val channelPattern: String? = null,
+  /** Per-channel declarative rules. Take precedence over [channelPattern]. */
+  val channelSelectors: Map<ReleaseChannel, ChannelSelector> = emptyMap(),
+  /** Programmatic override evaluated before every other channel rule. */
+  val channelFilter: ChannelFilter? = null,
   val minCheckInterval: Duration = 12.hours,
   val snoozeDuration: Duration = 3.days,
   val versionComparator: VersionComparator = VersionComparators.SemVer,
@@ -73,19 +78,14 @@ class DefaultUpdatePolicy(
     return PolicyDecision.UpToDate
   }
 
-  private fun matchesChannel(release: ReleaseInfo, config: PolicyConfig): Boolean {
-    val pattern = config.channelPattern
-    return when {
-      pattern != null -> Regex(pattern).containsMatchIn(release.version.normalized)
-      !release.prerelease -> true
-      else -> when (config.channel) {
-        ReleaseChannel.STABLE -> false
-        ReleaseChannel.BETA -> release.version.normalized.contains("beta", ignoreCase = true)
-        ReleaseChannel.ALPHA -> release.version.normalized.contains("beta", ignoreCase = true) ||
-          release.version.normalized.contains("alpha", ignoreCase = true)
-      }
-    }
-  }
+  private fun matchesChannel(release: ReleaseInfo, config: PolicyConfig): Boolean =
+    ChannelMatching.matches(
+      release = release,
+      channel = config.channel,
+      selectors = config.channelSelectors,
+      pattern = config.channelPattern,
+      filter = config.channelFilter,
+    )
 
   private fun rolloutAllows(release: ReleaseInfo, installationId: String): Boolean {
     val percentage = release.rolloutPercentage.coerceIn(0, 100)

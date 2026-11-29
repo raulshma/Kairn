@@ -14,7 +14,7 @@ Check all of the following:
 2. Both variables are available to the Gradle process, not just an IDE terminal launched earlier.
 3. The repository URL is exactly `https://maven.pkg.github.com/raulshma/Kairn`.
 4. The PAT owner has access to the package and the credential block is in the active `dependencyResolutionManagement` repositories when `FAIL_ON_PROJECT_REPOS` is used.
-5. Group/artifact/version are exact: `com.raulshma.kairn:core:0.1.0`, for example.
+5. Group/artifact/version are exact: `com.raulshma.kairn:core:0.2.0`, for example.
 
 ```kotlin
 maven {
@@ -31,7 +31,7 @@ Do not put a token in `build.gradle.kts`, `gradle.properties` committed to sourc
 
 ### Artifact not found
 
-- Confirm version `0.1.0` has actually been published to the `raulshma/Kairn` registry.
+- Confirm version `0.2.0` has actually been published to the `raulshma/Kairn` registry.
 - Confirm package visibility permits the credential's account to read it.
 - Check for a typo in the coordinate or registry owner/repository capitalization.
 - If resolution is using a stale negative cache, refresh Gradle dependencies from a clean environment.
@@ -42,12 +42,12 @@ Maintainer publication status and commands are in [Publishing](publishing.md).
 
 ### No matching variant / no compatible artifact
 
-Kairn 0.1.0 publishes JVM and Android variants only. There are no native, desktop, iOS, or Kotlin/Native library variants.
+Kairn 0.2.0 publishes JVM and Android variants only. There are no native, desktop, iOS, or Kotlin/Native library variants.
 
 - Use the KMP dependencies in `commonMain` only for APIs implemented in common code.
 - Put `kairn-http-okhttp`, `kairn-source-github`, and `kairn-storage-datastore` in `jvmMain` and `androidMain`, not shared native source sets.
 - `kairn-android` and `kairn-ui-compose` are Android-only.
-- For a JVM-only consumer, use `implementation("com.raulshma.kairn:core:0.1.0")` and JVM adapter coordinates, not Android variants.
+- For a JVM-only consumer, use `implementation("com.raulshma.kairn:core:0.2.0")` and JVM adapter coordinates, not Android variants.
 - Consume Maven coordinates rather than `project(":kairn-...")`; project dependencies exist only inside this repository's sample build.
 
 If Kotlin metadata is unreadable, update to a Kotlin toolchain compatible with the library's Kotlin 2.4.21 build. For Android resource/manifest errors, install SDK 37 and use an AGP version compatible with the KMP Android plugin. Kairn's Android minimum is API 24 and bytecode targets JVM 17.
@@ -143,7 +143,7 @@ The artifact is already verified; this phase means `platform.canInstall()` is fa
 - On API 26+, open the app-specific unknown-sources setting and enable it for the exact package.
 - On API 24–25, enable installation from unknown sources in security settings.
 - Call `updates.requestInstallPermission()` only from `PermissionRequired`; it launches settings and immediately rechecks.
-- On resume, use `platform.resumeInstallPermission()` to inspect the grant. In 0.1.0 there is no grant-only transition out of `PermissionRequired`: `install()` from that phase is a no-op. Invoke `updates.requestInstallPermission()` again after a grant; Android reopens settings, immediately rechecks, and moves to `ReadyToInstall`. After returning from that settings screen, use the install action.
+- On resume, use `platform.resumeInstallPermission()` to inspect the grant. In 0.2.0 there is no grant-only transition out of `PermissionRequired`: `install()` from that phase is a no-op. Invoke `updates.requestInstallPermission()` again after a grant; Android reopens settings, immediately rechecks, and moves to `ReadyToInstall`. After returning from that settings screen, use the install action.
 - If the grant is absent, leave the phase pending rather than repeatedly reopening settings from every `onResume`.
 - Ensure the library manifest's `REQUEST_INSTALL_PACKAGES` permission was not removed by a host manifest/tool.
 
@@ -174,7 +174,7 @@ The user aborted the installer. The verified artifact remains available; offer a
 
 ### Process was killed during installation
 
-Kairn 0.1.0 does not reattach to active PackageInstaller sessions after process death. Recreate/initialize the controller after restart. The system may have completed, aborted, or left the prior session; do not assume the old coroutine will resume.
+Kairn 0.2.0 does not reattach to active PackageInstaller sessions after process death. Recreate/initialize the controller after restart. The system may have completed, aborted, or left the prior session; do not assume the old coroutine will resume.
 
 ## Network, redirect, metadata, and rate-limit errors
 

@@ -26,6 +26,7 @@ internal data class GitHubReleasePage(
 private data class GitHubReleaseDto(
   val id: Long,
   @SerialName("tag_name") val tagName: String,
+  val name: String? = null,
   @SerialName("published_at") val publishedAt: String? = null,
   val prerelease: Boolean = false,
   val draft: Boolean = false,
@@ -78,6 +79,7 @@ private fun parseGitHubDtos(dtos: List<GitHubReleaseDto>): GitHubReleasePage {
         notes = dto.body?.let { ReleaseNotes(it) },
         assets = assets,
         htmlUrl = dto.htmlUrl,
+        name = dto.name,
       ),
       assetLocations = dto.assets.map { GitHubAssetLocation(it.name, it.downloadUrl) },
     )

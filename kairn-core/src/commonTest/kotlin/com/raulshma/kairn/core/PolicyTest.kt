@@ -64,6 +64,24 @@ class PolicyTest {
     assertFalse(assertIs<PolicyDecision.Available>(policy.evaluate(input(listOf(unsupported)))).canSkip)
   }
 
+  @Test fun allChannelIncludesPrereleasesWithoutAlphaBetaTokens() {
+    val release = testRelease("1.1.0").copy(prerelease = true)
+    val decision = DefaultUpdatePolicy().evaluate(input(listOf(release), PolicyConfig(channel = ReleaseChannel.ALL)))
+    assertEquals("1.1.0", assertIs<PolicyDecision.Available>(decision).release.version.raw)
+  }
+
+  @Test fun policySupportsDeclarativeAndProgrammaticChannelRules() {
+    val release = testRelease("1.1.0").copy(prerelease = true, tagName = "nightly-1.1.0")
+    val config = PolicyConfig(
+      channel = ReleaseChannel.ALPHA,
+      channelSelectors = mapOf(ReleaseChannel.ALPHA to ChannelSelector(includePrereleases = true, tagPattern = "^nightly-")),
+    )
+    assertEquals("1.1.0", assertIs<PolicyDecision.Available>(DefaultUpdatePolicy().evaluate(input(listOf(release), config))).release.version.raw)
+
+    val overridden = config.copy(channelFilter = ChannelFilter { _, _ -> false })
+    assertEquals(PolicyDecision.UpToDate, DefaultUpdatePolicy().evaluate(input(listOf(release), overridden)))
+  }
+
   @Test fun rolloutIsDeterministicAndBounded() {
     val release = testRelease("2.0.0").copy(rolloutPercentage = 50)
     val policy = DefaultUpdatePolicy()

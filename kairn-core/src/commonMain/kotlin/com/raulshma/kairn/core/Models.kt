@@ -3,7 +3,7 @@ package com.raulshma.kairn.core
 import kotlin.time.Instant
 import kotlinx.serialization.Serializable
 
-enum class ReleaseChannel { STABLE, BETA, ALPHA }
+enum class ReleaseChannel { STABLE, BETA, ALPHA, ALL }
 
 enum class CheckTrigger { STARTUP, RESUME, MANUAL, PERIODIC }
 
@@ -45,6 +45,8 @@ data class ReleaseInfo(
   val mandatory: Boolean = false,
   val mandatoryDeadline: Instant? = null,
   val htmlUrl: String? = null,
+  /** Human-readable release title (GitHub's `name`), useful for channel naming rules. */
+  val name: String? = null,
 )
 
 data class UpdateEnvironment(

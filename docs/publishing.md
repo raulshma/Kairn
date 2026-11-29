@@ -7,7 +7,7 @@ This guide is for Kairn maintainers. Consumers should follow [README](../README.
 All nine library modules use:
 
 - Group: `com.raulshma.kairn`
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Repository: `https://maven.pkg.github.com/raulshma/Kairn`
 - License in generated POMs: Apache License 2.0
 
@@ -154,36 +154,36 @@ After publication, verify that every package is visible to the intended audience
 - Open the repository's GitHub Packages settings.
 - Set every published Maven package, including KMP platform artifacts, to public if public consumption is intended.
 - Public packages still require consumer credentials; visibility does not make the registry anonymous.
-- Confirm version `0.1.0`, POM license/SCM metadata, `.module` metadata, sources, and Javadoc are present.
+- Confirm version `0.2.0`, POM license/SCM metadata, `.module` metadata, sources, and Javadoc are present.
 
-## 0.1.0 tag and release process
+## 0.2.0 tag and release process
 
-1. Confirm `kairnVersion=0.1.0`, `kairnGroup=com.raulshma.kairn`, owner, and repository in `gradle.properties`.
+1. Confirm `kairnVersion=0.2.0`, `kairnGroup=com.raulshma.kairn`, owner, and repository in `gradle.properties`.
 2. Run tests, `check`, `assemble`, `apiCheck`, and Dokka generation.
 3. Review the working tree and commit the intended release changes using the repository's normal review process.
 4. Create and push an annotated release tag:
 
    ```bash
-   git tag -a v0.1.0 -m "Kairn 0.1.0"
-   git push origin v0.1.0
+   git tag -a v0.2.0 -m "Kairn 0.2.0"
+   git push origin v0.2.0
    ```
 
 5. Check out that exact tag in the publishing environment and publish all modules to GitHub Packages.
-6. Create a GitHub Release for `v0.1.0` with the [0.1.0 changelog](../CHANGELOG.md#010---2026-11-28).
+6. Create a GitHub Release for `v0.2.0` with the [0.2.0 changelog](../CHANGELOG.md#020---2026-11-29).
 7. If the release is also used to distribute a sample/demo APK, attach the APK and correct SHA-256 checksums. Maven library publication and app update assets are separate processes.
 8. Resolve all nine root modules and their platform variants from clean consumer projects using a read-only `read:packages` credential.
 
-Dokka source links and release metadata are version-derived. Avoid publishing `0.1.0` from an untagged or different commit if the release is meant to represent tag `v0.1.0`.
+Dokka source links and release metadata are version-derived. Avoid publishing `0.2.0` from an untagged or different commit if the release is meant to represent tag `v0.2.0`.
 
 ## Immutable versions and fixes
 
-Treat a published Maven version as immutable. Do not assume a failed or partial `0.1.0` upload can safely be overwritten or deleted and reuploaded; downstream caches and immutable registry behavior can preserve mixed/missing state.
+Treat a published Maven version as immutable. Do not assume a failed or partial `0.2.0` upload can safely be overwritten or deleted and reuploaded; downstream caches and immutable registry behavior can preserve mixed/missing state.
 
-For any change after `0.1.0` has been consumed:
+For any change after `0.2.0` has been consumed:
 
-1. Increment `kairnVersion` to a new version such as `0.1.1`.
+1. Increment `kairnVersion` to a new version such as `0.2.1`.
 2. Run the full checks again.
-3. Tag the matching `v0.1.1` commit.
+3. Tag the matching `v0.2.1` commit.
 4. Publish the new version and create the matching GitHub Release.
 5. Document the change in `CHANGELOG.md`.
 
@@ -195,8 +195,8 @@ In a separate project, add the GitHub Packages repository with a read-only class
 
 ```kotlin
 dependencies {
-    implementation("com.raulshma.kairn:core:0.1.0")
-    implementation("com.raulshma.kairn:android:0.1.0")
+    implementation("com.raulshma.kairn:core:0.2.0")
+    implementation("com.raulshma.kairn:android:0.2.0")
 }
 ```
 

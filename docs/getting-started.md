@@ -17,7 +17,7 @@ This guide builds a working `UpdateKit` runtime for JVM or Android. Start with t
 | Compose presentation | `kairn-ui-compose`, Android only |
 | Tests | `kairn-testing` in test source sets |
 
-The concrete GitHub/OkHttp/DataStore adapters are implemented for JVM and Android. Do not put them in shared native source sets. Kairn 0.1.0 publishes no Kotlin/Native targets.
+The concrete GitHub/OkHttp/DataStore adapters are implemented for JVM and Android. Do not put them in shared native source sets. Kairn 0.2.0 publishes no Kotlin/Native targets.
 
 For Android, use the dependency set in the [README](../README.md#android-application) and add this permission to the application manifest:
 

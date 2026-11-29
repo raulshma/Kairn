@@ -76,8 +76,10 @@ See [Security](security.md) for transport and storage guarantees. Changing a sec
 
 | Field | Default | Behavior |
 | --- | --- | --- |
-| `channel` | `STABLE` | Passed to `ReleaseSource.fetch`; influences default channel matching and GitHub endpoint selection. |
-| `channelPattern` | `null` | Optional regex tested with `containsMatchIn` against normalized version. Takes precedence over prerelease/name channel checks. |
+| `channel` | `STABLE` | Passed to `ReleaseSource.fetch`; influences default channel matching and GitHub endpoint selection. `ALL` includes every release. |
+| `channelPattern` | `null` | Legacy shorthand: regex tested with `containsMatchIn` against the normalized version, overriding the default rule. |
+| `channelSelectors` | `emptyMap()` | Per-channel `ChannelSelector` rules; take precedence over `channelPattern`. |
+| `channelFilter` | `null` | `ChannelFilter` lambda evaluated before every other rule; full programmatic control. |
 | `minCheckInterval` | 12 hours | Suppresses non-manual checks after a successful check. `MANUAL` bypasses it. |
 | `snoozeDuration` | 3 days | Used by `snooze(release)` when no duration argument is supplied. |
 | `versionComparator` | `VersionComparators.SemVer` | Orders candidate releases and minimum-supported versions. |
@@ -101,13 +103,40 @@ The controller also checks cadence before calling a custom policy, so the defaul
 
 ### Channels
 
-Without `channelPattern`:
+Without an override:
 
 - `STABLE` excludes prereleases.
 - `BETA` accepts stable releases and prereleases whose normalized version contains `beta`.
 - `ALPHA` accepts stable releases and prereleases containing `beta` or `alpha`.
+- `ALL` accepts every release, including prereleases with plain tags such as `v0.0.4`.
 
-The GitHub source uses `/releases/latest` for stable and paginated `/releases` for beta/alpha, then filters drafts. A regex pattern can select a custom naming scheme, but an invalid regex fails configuration/evaluation. Prefer a deliberate channel per runtime rather than changing it dynamically during an active check.
+The GitHub source uses `/releases/latest` for stable and paginated `/releases` for every other channel, then filters drafts. Invalid regexes fail at configuration time. Prefer a deliberate channel per runtime rather than changing it dynamically during an active check.
+
+### Customizing what a channel includes
+
+`ChannelSelector` combines every signal you set with AND. Leave a signal null to ignore it:
+
+```kotlin
+PolicyConfig(
+  channel = ReleaseChannel.ALPHA,
+  channelSelectors = mapOf(
+    ReleaseChannel.ALPHA to ChannelSelector(
+      includePrereleases = true,       // GitHub prerelease flag
+      tagPattern = "^v",               // tag naming
+      versionPattern = "^0\\.",        // normalized version naming
+      releaseNamePattern = "Nightly",  // human-readable GitHub release name
+      assetNamePattern = "arm64",      // at least one matching asset
+    ),
+  ),
+  // Or take complete control; this runs before every declarative rule:
+  channelFilter = ChannelFilter { release, channel -> release.prerelease && channel == ReleaseChannel.ALPHA },
+)
+```
+
+`GitHubReleaseConfig` accepts the same `channelSelectors` and `channelFilter`, plus the legacy
+`channelPattern`, so the source and the policy can agree on what a channel means. Keep both in
+sync when using a custom rule: the source decides which releases are fetched, and the policy
+decides which of those are eligible for update.
 
 ### Rollout and mandatory updates
 

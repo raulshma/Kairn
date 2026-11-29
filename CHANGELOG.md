@@ -2,6 +2,21 @@
 
 All notable changes to Kairn are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use semantic versions.
 
+## [0.2.0] - 2026-11-29
+
+### Added
+
+- `ReleaseChannel.ALL` includes every release, including prereleases whose version has no `alpha`/`beta` token.
+- `ChannelSelector` configures channel inclusion by prerelease flag, tag pattern, normalized version pattern, human-readable release name, and asset name.
+- `ChannelFilter` gives hosts full programmatic control over channel matching.
+- `channelSelectors` and `channelFilter` on `GitHubReleaseConfig` and `PolicyConfig`, so the GitHub source and the update policy can apply the same channel rules. `channelPattern` remains as a legacy version-pattern shorthand.
+- `ReleaseInfo.name` carries GitHub's human-readable release title.
+
+### Changed
+
+- Channel matching is now shared between `GitHubReleaseSource` and `DefaultUpdatePolicy` via `ChannelMatching`, so both stages agree on what a channel includes.
+- GitHub metadata parse failures now include the underlying cause in the error detail.
+
 ## [0.1.0] - 2026-11-28
 
 Initial Kairn release: a Kotlin Multiplatform update orchestration library with JVM and Android support, concrete GitHub/OkHttp/DataStore adapters, Android self-install integration, What's New, Compose presentation, and deterministic testing utilities.
@@ -47,4 +62,5 @@ Initial Kairn release: a Kotlin Multiplatform update orchestration library with 
 
 See the [README](README.md) for the module overview and [Getting started](docs/getting-started.md) for integration.
 
+[0.2.0]: https://github.com/raulshma/Kairn/releases/tag/v0.2.0
 [0.1.0]: https://github.com/raulshma/Kairn/releases/tag/v0.1.0

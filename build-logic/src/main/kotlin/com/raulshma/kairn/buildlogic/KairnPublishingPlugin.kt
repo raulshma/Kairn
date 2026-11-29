@@ -20,7 +20,7 @@ class KairnPublishingPlugin : Plugin<Project> {
     project.pluginManager.apply("org.jetbrains.dokka-javadoc")
 
     project.group = project.providers.gradleProperty("kairnGroup").getOrElse("com.raulshma.kairn")
-    project.version = project.providers.gradleProperty("kairnVersion").getOrElse("0.1.0")
+    project.version = project.providers.gradleProperty("kairnVersion").getOrElse("0.2.0")
 
     val libraryName = project.name.removePrefix("kairn-")
     val githubOwner = project.providers.gradleProperty("kairnGithubOwner").getOrElse("raulshma")

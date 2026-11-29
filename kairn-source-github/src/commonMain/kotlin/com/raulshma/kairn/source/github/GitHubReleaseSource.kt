@@ -1,6 +1,9 @@
 package com.raulshma.kairn.source.github
 
 import com.raulshma.kairn.core.AppVersion
+import com.raulshma.kairn.core.ChannelFilter
+import com.raulshma.kairn.core.ChannelMatching
+import com.raulshma.kairn.core.ChannelSelector
 import com.raulshma.kairn.core.Clock
 import com.raulshma.kairn.core.HttpRequest
 import com.raulshma.kairn.core.HttpResponse
@@ -30,6 +33,12 @@ data class GitHubReleaseConfig(
   val maxPages: Int = 10,
   val userAgent: String = "Kairn-Update",
   val accessToken: String? = null,
+  /** Legacy shorthand: regex over the normalized version, overriding the default channel rule. */
+  val channelPattern: String? = null,
+  /** Per-channel declarative rules, applied while reading releases. */
+  val channelSelectors: Map<ReleaseChannel, ChannelSelector> = emptyMap(),
+  /** Programmatic override evaluated before every other channel rule. */
+  val channelFilter: ChannelFilter? = null,
 ) {
   init {
     require(perPage in 1..100) { "perPage must be in 1..100" }
@@ -40,6 +49,10 @@ data class GitHubReleaseConfig(
     require(userAgent.isNotBlank() && userAgent.none { it == '\r' || it == '\n' }) { "Invalid userAgent" }
     require(accessToken == null || (accessToken.isNotBlank() && accessToken.none { it == '\r' || it == '\n' })) {
       "Invalid accessToken"
+    }
+    val pattern = channelPattern
+    if (pattern != null) {
+      require(runCatching { Regex(pattern) }.isSuccess) { "Invalid channelPattern: $pattern" }
     }
   }
 }
@@ -301,8 +314,8 @@ class GitHubReleaseSource internal constructor(
     val encoded = readBounded(response)
     return try {
       parse(encoded)
-    } catch (_: Exception) {
-      throw UpdateFailure.InvalidConfiguration("Malformed GitHub release metadata")
+    } catch (error: Exception) {
+      throw UpdateFailure.InvalidConfiguration("Malformed GitHub release metadata: ${error.message}")
     }
   }
 
@@ -520,15 +533,14 @@ class GitHubReleaseSource internal constructor(
     }
   }.getOrDefault(false)
 
-  private fun matchesChannel(release: ReleaseInfo, channel: ReleaseChannel): Boolean {
-    if (!release.prerelease) return true
-    val version = release.version.normalized
-    return when (channel) {
-      ReleaseChannel.STABLE -> false
-      ReleaseChannel.BETA -> version.contains("beta", ignoreCase = true)
-      ReleaseChannel.ALPHA -> version.contains("beta", ignoreCase = true) || version.contains("alpha", ignoreCase = true)
-    }
-  }
+  private fun matchesChannel(release: ReleaseInfo, channel: ReleaseChannel): Boolean =
+    ChannelMatching.matches(
+      release = release,
+      channel = channel,
+      selectors = config.channelSelectors,
+      pattern = config.channelPattern,
+      filter = config.channelFilter,
+    )
 
   private fun ensureNoDuplicateReleases(pages: List<GitHubCachedPage>) {
     val releases = pages.flatMap(GitHubCachedPage::releases)

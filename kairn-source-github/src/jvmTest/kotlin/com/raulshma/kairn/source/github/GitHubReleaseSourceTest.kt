@@ -1,5 +1,7 @@
 package com.raulshma.kairn.source.github
 
+import com.raulshma.kairn.core.ChannelFilter
+import com.raulshma.kairn.core.ChannelSelector
 import com.raulshma.kairn.core.Clock
 import com.raulshma.kairn.core.HttpTransport
 import com.raulshma.kairn.core.PackageFormat
@@ -464,6 +466,71 @@ class GitHubReleaseSourceTest {
     }
   }
 
+  @Test
+  fun allChannelKeepsPrereleasesWithoutAlphaBetaToken() = runTest {
+    withServer { server, transport, storage ->
+      server.respondWith(MockResponse().setResponseCode(200).setBody(releasePage(releaseJson(version = "0.0.4", prerelease = true))))
+      val releases = source(server, transport, storage).fetch(ReleaseChannel.ALL)
+      assertEquals("0.0.4", releases.single().version.raw)
+      assertEquals(true, releases.single().prerelease)
+      val request = requireNotNull(transport.takeRecordedRequest())
+      assertEquals("/repos/caller-owner/caller-repo/releases?per_page=100&page=1", request.path)
+    }
+  }
+
+  @Test
+  fun sourceChannelPatternAndSelectorsApplyWhileReading() = runTest {
+    withServer { server, transport, storage ->
+      server.respondWith(
+        MockResponse().setResponseCode(200).setBody(releaseJson(version = "0.0.4", prerelease = true, releaseName = "Nightly build")),
+        MockResponse().setResponseCode(200).setBody(releasePage(releaseJson(version = "0.0.4", prerelease = true, releaseName = "Nightly build"))),
+      )
+      val byPattern = source(
+        server,
+        transport,
+        storage,
+        config = GitHubReleaseConfig(
+          apiBaseUrl = server.url("/").toString(),
+          allowedApiHosts = setOf("localhost", "127.0.0.1"),
+          channelPattern = ".*",
+        ),
+      ).fetch(ReleaseChannel.STABLE)
+      assertEquals("0.0.4", byPattern.single().version.raw)
+
+      val byName = source(
+        server,
+        transport,
+        storage,
+        config = GitHubReleaseConfig(
+          apiBaseUrl = server.url("/").toString(),
+          allowedApiHosts = setOf("localhost", "127.0.0.1"),
+          channelSelectors = mapOf(
+            ReleaseChannel.ALPHA to ChannelSelector(includePrereleases = true, releaseNamePattern = "Nightly"),
+          ),
+        ),
+      ).fetch(ReleaseChannel.ALPHA)
+      assertEquals("Nightly build", byName.single().name)
+    }
+  }
+
+  @Test
+  fun sourceChannelFilterOverridesDeclarativeRules() = runTest {
+    withServer { server, transport, storage ->
+      server.respondWith(MockResponse().setResponseCode(200).setBody(releasePage(releaseJson(version = "0.0.4", prerelease = true))))
+      val releases = source(
+        server,
+        transport,
+        storage,
+        config = GitHubReleaseConfig(
+          apiBaseUrl = server.url("/").toString(),
+          allowedApiHosts = setOf("localhost", "127.0.0.1"),
+          channelFilter = ChannelFilter { _, _ -> false },
+        ),
+      ).fetch(ReleaseChannel.ALL)
+      assertTrue(releases.isEmpty())
+    }
+  }
+
   private fun source(
     server: MockWebServer,
     transport: HttpTransport,
@@ -488,11 +555,14 @@ class GitHubReleaseSourceTest {
     allowLoopbackForTests = true,
   )
 
+  private fun releasePage(vararg releases: String): String = releases.joinToString(",", "[", "]")
+
   private fun releaseJson(
     id: Long = 1,
     version: String = "1.2.3",
     prerelease: Boolean = false,
     notes: String = "Notes",
+    releaseName: String? = null,
     assets: List<AssetSpec> = listOf(
       AssetSpec(
         "app-release.apk",
@@ -502,6 +572,7 @@ class GitHubReleaseSourceTest {
   ): String = buildJsonObject {
     put("id", id)
     put("tag_name", "v$version")
+    releaseName?.let { put("name", it) }
     put("published_at", NOW.toString())
     put("prerelease", prerelease)
     put("draft", false)
