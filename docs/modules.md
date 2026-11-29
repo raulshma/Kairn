@@ -1,6 +1,6 @@
 # Modules
 
-Kairn 0.1.0 publishes nine library modules. Every coordinate uses group `com.raulshma.kairn` and version `0.1.0`. The `app` sample and build-logic modules are not published.
+Kairn 0.1.0 publishes nine library modules. Every module uses version `0.1.0`; the coordinates in the table below use the GitHub Packages group `com.raulshma.kairn`. JitPack serves the same artifacts under group `com.github.raulshma.Kairn` with identical artifact IDs, as shown in the [README](../README.md#add-jitpack). The `app` sample and build-logic modules are not published.
 
 | Module | Maven coordinate | Targets | Purpose |
 | --- | --- | --- | --- |

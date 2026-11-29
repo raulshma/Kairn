@@ -1,6 +1,6 @@
 # Publishing
 
-This guide is for Kairn maintainers. Consumers should follow [README](../README.md#add-github-packages) for read-only registry access.
+This guide is for Kairn maintainers. Consumers should follow [README](../README.md#add-jitpack) for JitPack setup or [README](../README.md#add-github-packages-alternative) for read-only GitHub Packages access.
 
 ## Publication coordinates
 
