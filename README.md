@@ -2,7 +2,7 @@
 
 [![JitPack](https://jitpack.io/v/raulshma/Kairn.svg)](https://jitpack.io/#raulshma/Kairn)
 
-Kairn is a Kotlin Multiplatform/Android library for verified application updates and release-note presentation. Release `0.2.0` provides a headless update controller, a GitHub Releases source, JVM/Android networking and storage adapters, Android package installation, optional Compose UI, and deterministic testing helpers.
+Kairn is a Kotlin Multiplatform/Android library for verified application updates and release-note presentation. Release `0.2.1` provides a headless update controller, a GitHub Releases source, JVM/Android networking and storage adapters, Android package installation, optional Compose UI, and deterministic testing helpers.
 
 The library does not download or install anything by itself. The host supplies release, transport, storage, artifact-store, and platform ports; the controller coordinates them and refuses to install an artifact that has not passed size, SHA-256, and platform audit checks.
 
@@ -23,15 +23,15 @@ The library does not download or install anything by itself. The host supplies r
 | --- | --- |
 | JVM | All seven KMP modules; JVM 17 bytecode |
 | Android | All nine modules; API 24+ |
-| Kotlin/Native, iOS, Linux, macOS, Windows | Not published in 0.2.0 |
+| Kotlin/Native, iOS, Linux, macOS, Windows | Not published in 0.2.1 |
 
-`kairn-android` and `kairn-ui-compose` are Android-only AARs. `PackageFormat` also models desktop installer formats, but 0.2.0 does not ship a desktop installer implementation or native targets.
+`kairn-android` and `kairn-ui-compose` are Android-only AARs. `PackageFormat` also models desktop installer formats, but 0.2.1 does not ship a desktop installer implementation or native targets.
 
 The repository build currently uses Kotlin `2.4.21`, Gradle `9.9.2`, Android Gradle Plugin `9.5.3`, JDK 17, and Android compile SDK `37`. Use a compatible consumer toolchain; the library does not require consumers to use Kairn's build-logic plugins.
 
 ## Modules
 
-All artifacts use version `0.2.0`. The artifact IDs below are identical in both registries; the group is `com.github.raulshma.Kairn` on JitPack and `com.raulshma.kairn` on GitHub Packages.
+All artifacts use version `0.2.1`. The artifact IDs below are identical in both registries; the group is `com.github.raulshma.Kairn` on JitPack and `com.raulshma.kairn` on GitHub Packages.
 
 | Artifact ID | Purpose |
 | --- | --- |
@@ -63,7 +63,7 @@ dependencyResolutionManagement {
 }
 ```
 
-JitPack publishes each module under group `com.github.raulshma.Kairn`, with the same artifact IDs and version shown in the tables above. The `v0.2.0` release tag maps to Maven version `0.2.0`; pin that exact version. JitPack builds a version the first time it is requested, so the first resolution can take a few minutes. Published versions are immutable after seven days.
+JitPack publishes each module under group `com.github.raulshma.Kairn`, with the same artifact IDs and version shown in the tables above. The `v0.2.1` release tag maps to Maven version `0.2.1`; pin that exact version. JitPack builds a version the first time it is requested, so the first resolution can take a few minutes. Published versions are immutable after seven days.
 
 Do not mix coordinates from JitPack and GitHub Packages in one build. They are separate copies of the same modules, and using both groups can put duplicate Kairn classes on the classpath. Pick one group and use it everywhere, including transitive Kairn dependencies.
 
@@ -112,22 +112,22 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            implementation("com.github.raulshma.Kairn:core:0.2.0")
-            implementation("com.github.raulshma.Kairn:whatsnew:0.2.0")
+            implementation("com.github.raulshma.Kairn:core:0.2.1")
+            implementation("com.github.raulshma.Kairn:whatsnew:0.2.1")
             // Optional for distribution-managed builds:
-            implementation("com.github.raulshma.Kairn:noop:0.2.0")
+            implementation("com.github.raulshma.Kairn:noop:0.2.1")
         }
         jvmMain.dependencies {
-            implementation("com.github.raulshma.Kairn:http-okhttp:0.2.0")
-            implementation("com.github.raulshma.Kairn:source-github:0.2.0")
-            implementation("com.github.raulshma.Kairn:storage-datastore:0.2.0")
+            implementation("com.github.raulshma.Kairn:http-okhttp:0.2.1")
+            implementation("com.github.raulshma.Kairn:source-github:0.2.1")
+            implementation("com.github.raulshma.Kairn:storage-datastore:0.2.1")
         }
         androidMain.dependencies {
-            implementation("com.github.raulshma.Kairn:http-okhttp:0.2.0")
-            implementation("com.github.raulshma.Kairn:source-github:0.2.0")
-            implementation("com.github.raulshma.Kairn:storage-datastore:0.2.0")
-            implementation("com.github.raulshma.Kairn:android:0.2.0")
-            implementation("com.github.raulshma.Kairn:ui-compose:0.2.0")
+            implementation("com.github.raulshma.Kairn:http-okhttp:0.2.1")
+            implementation("com.github.raulshma.Kairn:source-github:0.2.1")
+            implementation("com.github.raulshma.Kairn:storage-datastore:0.2.1")
+            implementation("com.github.raulshma.Kairn:android:0.2.1")
+            implementation("com.github.raulshma.Kairn:ui-compose:0.2.1")
         }
     }
 }
@@ -139,10 +139,10 @@ Only include adapters used by the target. A JVM host must provide its own `Updat
 
 ```kotlin
 dependencies {
-    implementation("com.github.raulshma.Kairn:core:0.2.0")
-    implementation("com.github.raulshma.Kairn:http-okhttp:0.2.0")
-    implementation("com.github.raulshma.Kairn:source-github:0.2.0")
-    implementation("com.github.raulshma.Kairn:storage-datastore:0.2.0")
+    implementation("com.github.raulshma.Kairn:core:0.2.1")
+    implementation("com.github.raulshma.Kairn:http-okhttp:0.2.1")
+    implementation("com.github.raulshma.Kairn:source-github:0.2.1")
+    implementation("com.github.raulshma.Kairn:storage-datastore:0.2.1")
 }
 ```
 
@@ -150,15 +150,15 @@ dependencies {
 
 ```kotlin
 dependencies {
-    implementation("com.github.raulshma.Kairn:core:0.2.0")
-    implementation("com.github.raulshma.Kairn:http-okhttp:0.2.0")
-    implementation("com.github.raulshma.Kairn:source-github:0.2.0")
-    implementation("com.github.raulshma.Kairn:storage-datastore:0.2.0")
-    implementation("com.github.raulshma.Kairn:android:0.2.0")
+    implementation("com.github.raulshma.Kairn:core:0.2.1")
+    implementation("com.github.raulshma.Kairn:http-okhttp:0.2.1")
+    implementation("com.github.raulshma.Kairn:source-github:0.2.1")
+    implementation("com.github.raulshma.Kairn:storage-datastore:0.2.1")
+    implementation("com.github.raulshma.Kairn:android:0.2.1")
 
     // Optional:
-    implementation("com.github.raulshma.Kairn:whatsnew:0.2.0")
-    implementation("com.github.raulshma.Kairn:ui-compose:0.2.0")
+    implementation("com.github.raulshma.Kairn:whatsnew:0.2.1")
+    implementation("com.github.raulshma.Kairn:ui-compose:0.2.1")
 }
 ```
 

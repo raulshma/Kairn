@@ -233,11 +233,21 @@ class AndroidUpdatePlatform(
       .setAction(INSTALL_STATUS_ACTION)
       .setPackage(context.packageName)
       .putExtra(PackageInstaller.EXTRA_SESSION_ID, sessionId)
+    // PackageInstaller.Session.commit() populates status extras (including the user-action
+    // intent) on this receiver, so API 31+ requires an explicitly mutable PendingIntent;
+    // commit() rejects an immutable one with "status receiver should come from a mutable
+    // PendingIntent". Before API 31 PendingIntents are mutable by default. The explicit
+    // component/package and non-exported receiver keep this safe to hand to the installer.
+    val mutabilityFlag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      PendingIntent.FLAG_MUTABLE
+    } else {
+      0
+    }
     return PendingIntent.getBroadcast(
       context,
       sessionId,
       intent,
-      PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+      PendingIntent.FLAG_UPDATE_CURRENT or mutabilityFlag,
     )
   }
 

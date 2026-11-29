@@ -2,6 +2,12 @@
 
 All notable changes to Kairn are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and releases use semantic versions.
 
+## [0.2.1] - 2026-11-29
+
+### Fixed
+
+- Android self-install now uses a mutable status-receiver `PendingIntent` for `PackageInstaller.Session.commit()`. Android 14+ rejects an immutable receiver with "The commit() status receiver should come from a mutable PendingIntent", which made installation fail after download and unknown-sources approval.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
@@ -62,5 +68,6 @@ Initial Kairn release: a Kotlin Multiplatform update orchestration library with 
 
 See the [README](README.md) for the module overview and [Getting started](docs/getting-started.md) for integration.
 
+[0.2.1]: https://github.com/raulshma/Kairn/releases/tag/v0.2.1
 [0.2.0]: https://github.com/raulshma/Kairn/releases/tag/v0.2.0
 [0.1.0]: https://github.com/raulshma/Kairn/releases/tag/v0.1.0

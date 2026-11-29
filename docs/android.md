@@ -8,11 +8,11 @@ Use these published modules for the concrete Android self-update stack:
 
 ```kotlin
 dependencies {
-    implementation("com.raulshma.kairn:core:0.2.0")
-    implementation("com.raulshma.kairn:android:0.2.0")
-    implementation("com.raulshma.kairn:http-okhttp:0.2.0")
-    implementation("com.raulshma.kairn:source-github:0.2.0")
-    implementation("com.raulshma.kairn:storage-datastore:0.2.0")
+    implementation("com.raulshma.kairn:core:0.2.1")
+    implementation("com.raulshma.kairn:android:0.2.1")
+    implementation("com.raulshma.kairn:http-okhttp:0.2.1")
+    implementation("com.raulshma.kairn:source-github:0.2.1")
+    implementation("com.raulshma.kairn:storage-datastore:0.2.1")
 }
 ```
 
@@ -80,11 +80,11 @@ Use the exact application package ID. The APK's package ID must match it. The op
 3. If permission is unavailable, the controller enters `UpdatePhase.PermissionRequired`; no session is created.
 4. Call `UpdateController.requestInstallPermission()` from a user action while in that phase.
 5. `AndroidUpdatePlatform.requestInstallPermission()` opens app-specific unknown-sources settings on API 26+, or security settings on API 24–25.
-6. On return to the app, use `platform.resumeInstallPermission()` to inspect the grant and follow the 0.2.0 transition limitation below.
+6. On return to the app, use `platform.resumeInstallPermission()` to inspect the grant and follow the 0.2.1 transition limitation below.
 7. Once the controller reaches `ReadyToInstall`, `install()` enters `UpdatePhase.Installing`, writes the APK into a full-install session, and waits for a terminal receiver result.
 8. `PendingUserAction` is exposed through `AndroidInstallState` and the controller remains in `Installing`. When a confirmation intent is present, the platform tries to launch it. `platform.resumeInstall()` is an on-resume fallback for that pending UI.
 
-Important 0.2.0 behavior: `AndroidUpdatePlatform.requestInstallPermission()` always opens settings before returning. The controller then rechecks `canInstall()` and moves from `PermissionRequired` to `ReadyToInstall` only if the grant is already present. There is no public grant-only transition from `PermissionRequired` based solely on `resumeInstallPermission()`, and `install()` called directly from `PermissionRequired` is a no-op.
+Important 0.2.1 behavior: `AndroidUpdatePlatform.requestInstallPermission()` always opens settings before returning. The controller then rechecks `canInstall()` and moves from `PermissionRequired` to `ReadyToInstall` only if the grant is already present. There is no public grant-only transition from `PermissionRequired` based solely on `resumeInstallPermission()`, and `install()` called directly from `PermissionRequired` is a no-op.
 
 The supported workaround after the user grants access is to invoke the controller's permission request again. On Android this reopens settings, but the immediate recheck moves the controller to `ReadyToInstall`; after the user returns, present the install action. The demo uses this resume/request pattern.
 
@@ -94,7 +94,7 @@ fun onResume(runtime: AndroidKairnRuntime) {
     runtime.platform.resumeInstall()
     if (phase is UpdatePhase.PermissionRequired && runtime.platform.resumeInstallPermission()) {
         lifecycleScope.launch {
-            // 0.2.0: reopens settings, then immediately rechecks the existing grant.
+            // 0.2.1: reopens settings, then immediately rechecks the existing grant.
             runtime.updates.requestInstallPermission()
         }
     }
@@ -107,7 +107,7 @@ Do not repeatedly call this from every resume. Re-evaluate the current phase fir
 
 ### Process death
 
-An active `PackageInstaller` session is tracked in the platform instance; status dispatch resolves the current platform through a process-local registry. Kairn 0.2.0 does not enumerate and reattach active sessions after process death. If the process is killed during an installer wait, the system may still complete or leave a session, but the old controller cannot recover its awaited result. After restart, initialize the controller and handle the new state rather than assuming the old coroutine survived.
+An active `PackageInstaller` session is tracked in the platform instance; status dispatch resolves the current platform through a process-local registry. Kairn 0.2.1 does not enumerate and reattach active sessions after process death. If the process is killed during an installer wait, the system may still complete or leave a session, but the old controller cannot recover its awaited result. After restart, initialize the controller and handle the new state rather than assuming the old coroutine survived.
 
 ## Release assets, APKs, and ABI matching
 

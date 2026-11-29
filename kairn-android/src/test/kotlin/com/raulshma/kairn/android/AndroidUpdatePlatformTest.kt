@@ -1,5 +1,6 @@
 package com.raulshma.kairn.android
 
+import android.app.PendingIntent
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -203,9 +204,9 @@ class AndroidUpdatePlatformTest {
   }
 
   @Test
-  fun `status pending intent is immutable explicit and receiver is not exported`() {
+  fun `status pending intent is mutable explicit and receiver is not exported`() {
     val pendingIntent = platform().statusReceiverPendingIntent(42)
-    assertTrue(shadowOf(pendingIntent).isImmutable)
+    assertFalse(shadowOf(pendingIntent).isImmutable)
     val intent = shadowOf(pendingIntent).savedIntent
     assertEquals(ComponentName(context, UpdateStatusReceiver::class.java), intent.component)
     assertEquals(context.packageName, intent.`package`)
@@ -214,6 +215,16 @@ class AndroidUpdatePlatformTest {
 
     val receiver = packageManager.getReceiverInfo(intent.component!!, 0)
     assertFalse(receiver.exported)
+  }
+
+  @Test
+  @Config(sdk = [31])
+  fun `status pending intent is explicitly mutable on API 31 and later`() {
+    val pendingIntent = platform().statusReceiverPendingIntent(42)
+
+    assertFalse(shadowOf(pendingIntent).isImmutable)
+    assertTrue(shadowOf(pendingIntent).flags and PendingIntent.FLAG_MUTABLE != 0)
+    assertEquals(PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE, shadowOf(pendingIntent).flags)
   }
 
   @Test

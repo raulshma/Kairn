@@ -32,7 +32,7 @@ Default allowed hosts:
 - `objects.githubusercontent.com`
 - `release-assets.githubusercontent.com`
 
-`HttpsHostValidator` compares exact hostnames after lowercase normalization. It rejects non-HTTPS URLs, credentials in URLs, explicit ports other than 443, whitespace, backslashes, fragments, and hosts outside the set. It does not automatically trust subdomains or wildcard matches. IPv6 literals are not supported by this validator in 0.2.0.
+`HttpsHostValidator` compares exact hostnames after lowercase normalization. It rejects non-HTTPS URLs, credentials in URLs, explicit ports other than 443, whitespace, backslashes, fragments, and hosts outside the set. It does not automatically trust subdomains or wildcard matches. IPv6 literals are not supported by this validator in 0.2.1.
 
 `OkHttpHttpTransport` also enforces HTTPS and no URL userinfo before applying the validator. Automatic redirects are disabled. Every redirect target is validated, loops are rejected, and the maximum is five redirects. Authorization, proxy-authorization, cookies, host, range, and if-range headers are removed when the origin changes.
 
@@ -146,7 +146,7 @@ Distribution-managed flavors should use `NoopUpdateEngine`, omit self-update ada
 
 ## Default guarantees and limitations
 
-Kairn 0.2.0 does not provide:
+Kairn 0.2.1 does not provide:
 
 - Independent code-signing verification for JVM packages.
 - Encrypted local update storage.
